@@ -16,6 +16,13 @@ import CatSizeByBreedCalculatorPage from './pages/tools/CatSizeByBreedCalculator
 import KittenGrowthCalculatorPage from './pages/tools/KittenGrowthCalculatorPage';
 import CatBenadrylCalculatorPage from './pages/tools/CatBenadrylCalculatorPage';
 import CatSurgeryCostCalculatorPage from './pages/tools/CatSurgeryCostCalculatorPage';
+import DogAgeCalculatorPage from './pages/tools/DogAgeCalculatorPage';
+import DogCoatColorCalculatorPage from './pages/tools/DogCoatColorCalculatorPage';
+import DogCalorieCalculatorPage from './pages/tools/DogCalorieCalculatorPage';
+import DogCostCalculatorPage from './pages/tools/DogCostCalculatorPage';
+import DogBenadrylCalculatorPage from './pages/tools/DogBenadrylCalculatorPage';
+import PuppyGrowthPredictorPage from './pages/tools/PuppyGrowthPredictorPage';
+import DogSizeCalculatorPage from './pages/tools/DogSizeCalculatorPage';
 import { checkServerStatus } from './services/api';
 
 function AppLayout() {
@@ -72,6 +79,7 @@ function AppLayout() {
           <Route path="/cat-scanner" element={<CatScannerPage />} />
           <Route path="/breeds" element={<BreedsPage />} />
           <Route path="/tools" element={<ToolsHubPage />} />
+          {/* Cat Tools */}
           <Route path="/tools/cat-age-calculator" element={<CatAgeCalculatorPage />} />
           <Route path="/tools/cat-calorie-calculator" element={<CatCalorieCalculatorPage />} />
           <Route path="/tools/cat-coat-color-calculator" element={<CatCoatColorCalculatorPage />} />
@@ -79,6 +87,15 @@ function AppLayout() {
           <Route path="/tools/kitten-growth-calculator" element={<KittenGrowthCalculatorPage />} />
           <Route path="/tools/cat-benadryl-dosage-calculator" element={<CatBenadrylCalculatorPage />} />
           <Route path="/tools/cat-surgery-cost-calculator" element={<CatSurgeryCostCalculatorPage />} />
+
+          {/* Dog Tools */}
+          <Route path="/tools/dog-age-calculator" element={<DogAgeCalculatorPage />} />
+          <Route path="/tools/dog-coat-color-calculator" element={<DogCoatColorCalculatorPage />} />
+          <Route path="/tools/dog-calorie-calculator" element={<DogCalorieCalculatorPage />} />
+          <Route path="/tools/dog-cost-calculator" element={<DogCostCalculatorPage />} />
+          <Route path="/tools/dog-benadryl-dosage-calculator" element={<DogBenadrylCalculatorPage />} />
+          <Route path="/tools/puppy-growth-predictor" element={<PuppyGrowthPredictorPage />} />
+          <Route path="/tools/dog-size-calculator" element={<DogSizeCalculatorPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

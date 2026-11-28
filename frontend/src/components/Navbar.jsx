@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Sparkles, Menu, X, Dog, Cat, BookOpen, ArrowRight, Calculator } from 'lucide-react';
+import { Sparkles, Menu, X, Dog, Cat, BookOpen, ArrowRight, Calculator, Wrench } from 'lucide-react';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -76,9 +76,9 @@ export default function Navbar() {
                 }`
               }
             >
-              <Calculator className="w-4 h-4 text-brand-600" />
-              <span>Tools</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-700 font-bold">7</span>
+              <Wrench className="w-4 h-4 text-brand-600" />
+              <span>All Tools</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-brand-100 text-brand-700 font-bold">14</span>
             </NavLink>
 
             <NavLink
@@ -155,9 +155,9 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-base font-bold text-slate-800 hover:bg-purple-50 hover:text-brand-600"
           >
-            <Calculator className="w-5 h-5 text-brand-600" />
-            <span>Feline Clinical Tools</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold ml-auto">7 Tools</span>
+            <Wrench className="w-5 h-5 text-brand-600" />
+            <span>All Tools (Dog & Cat)</span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-700 font-bold ml-auto">14 Tools</span>
           </NavLink>
           <NavLink
             to="/breeds"

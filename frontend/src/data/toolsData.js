@@ -1,8 +1,10 @@
 export const TOOLS_LIST = [
+  // ================= CAT TOOLS (7) =================
   {
     id: 'cat-age-calculator',
     slug: 'cat-age-calculator',
     path: '/tools/cat-age-calculator',
+    petType: 'cat',
     name: 'Cat Age Calculator',
     badge: 'Popular',
     category: 'Age & Life Stage',
@@ -15,6 +17,7 @@ export const TOOLS_LIST = [
     id: 'cat-calorie-calculator',
     slug: 'cat-calorie-calculator',
     path: '/tools/cat-calorie-calculator',
+    petType: 'cat',
     name: 'Cat Calorie Calculator',
     badge: 'Essential',
     category: 'Nutrition & Health',
@@ -27,6 +30,7 @@ export const TOOLS_LIST = [
     id: 'cat-coat-color-calculator',
     slug: 'cat-coat-color-calculator',
     path: '/tools/cat-coat-color-calculator',
+    petType: 'cat',
     name: 'Cat Coat Color Calculator',
     badge: 'Genetics Lab',
     category: 'Genetics & Breeds',
@@ -39,6 +43,7 @@ export const TOOLS_LIST = [
     id: 'cat-size-by-breed-calculator',
     slug: 'cat-size-by-breed-calculator',
     path: '/tools/cat-size-by-breed-calculator',
+    petType: 'cat',
     name: 'Cat Size by Breed Calculator',
     badge: 'Breed Standard',
     category: 'Genetics & Breeds',
@@ -51,6 +56,7 @@ export const TOOLS_LIST = [
     id: 'kitten-growth-calculator',
     slug: 'kitten-growth-calculator',
     path: '/tools/kitten-growth-calculator',
+    petType: 'cat',
     name: 'Kitten Growth Calculator',
     badge: 'Milestone Tracker',
     category: 'Age & Life Stage',
@@ -63,6 +69,7 @@ export const TOOLS_LIST = [
     id: 'cat-benadryl-dosage-calculator',
     slug: 'cat-benadryl-dosage-calculator',
     path: '/tools/cat-benadryl-dosage-calculator',
+    petType: 'cat',
     name: 'Cat Benadryl Dosage Calculator',
     badge: 'Vet Dosage Guide',
     category: 'Veterinary & Medication',
@@ -75,6 +82,7 @@ export const TOOLS_LIST = [
     id: 'cat-surgery-cost-calculator',
     slug: 'cat-surgery-cost-calculator',
     path: '/tools/cat-surgery-cost-calculator',
+    petType: 'cat',
     name: 'Cat Surgery Cost Calculator',
     badge: 'Cost Estimator',
     category: 'Veterinary & Medication',
@@ -82,5 +90,101 @@ export const TOOLS_LIST = [
     shortDescription: 'Estimate realistic low, average, and high veterinary costs for 12+ feline procedures with itemized hospital add-ons.',
     description: 'Planning for spaying, neutering, dental extractions, foreign body removal, mass excision, or emergency surgery? Get transparent itemized cost projections including anesthesia, IV fluids, bloodwork, and medications.',
     features: ['12+ common & emergency surgical procedures', 'Clinic tier factor (Non-profit, Private, 24/7 Specialty)', 'Itemized add-ons (Pre-op bloodwork, IV fluids, Meds)', 'Pet insurance reimbursement & financial aid guide']
+  },
+
+  // ================= DOG TOOLS (7) =================
+  {
+    id: 'dog-age-calculator',
+    slug: 'dog-age-calculator',
+    path: '/tools/dog-age-calculator',
+    petType: 'dog',
+    name: 'Dog Age Calculator',
+    badge: 'Weight-Based',
+    category: 'Age & Life Stage',
+    image: '/tools/tool-dog-age.jpg',
+    shortDescription: 'Convert canine calendar age into human years using AVMA weight class curves (Small, Medium, Large, Giant).',
+    description: 'Small dogs mature faster in year 1 but age slower thereafter, whereas giant breeds mature slower and age rapidly in senior years. Calculate your dog’s biological age, life stage, sleep requirements, and senior screening timeline.',
+    features: ['4 AVMA weight classes (Small to Giant)', 'Non-linear canine aging curve', 'Cognitive & joint health screening milestones', 'Recommended vet frequency and sleep need']
+  },
+  {
+    id: 'dog-coat-color-calculator',
+    slug: 'dog-coat-color-calculator',
+    path: '/tools/dog-coat-color-calculator',
+    petType: 'dog',
+    name: 'Dog Coat Color Genetics Calculator',
+    badge: 'Genetics Lab',
+    category: 'Genetics & Breeds',
+    image: '/tools/tool-dog-coat-color.jpg',
+    shortDescription: 'Simulate canine coat genetics across E, K, A, B, and D loci to predict puppy colors, merle, brindle, and tan points.',
+    description: 'Select Sire and Dam genotypes for E-locus (Red/Recessive Yellow), K-locus (Dominant Black / Brindle), A-locus (Agouti / Tan Points), B-locus (Chocolate/Liver), and D-locus (Blue/Isabella dilute) to calculate litter probabilities with color swatches.',
+    features: ['Major canine loci simulation (E, K, A, B, D)', 'Merle, Brindle & Tan points modeling', 'Genotype & Phenotype Punnett prediction', 'Litter probability breakdown with visual swatches']
+  },
+  {
+    id: 'dog-calorie-calculator',
+    slug: 'dog-calorie-calculator',
+    path: '/tools/dog-calorie-calculator',
+    petType: 'dog',
+    name: 'Dog Calorie Calculator',
+    badge: 'WSAVA Standard',
+    category: 'Nutrition & Health',
+    image: '/tools/tool-dog-calorie.jpg',
+    shortDescription: 'Calculate Resting (RER) & Maintenance Energy (MER) daily kcal requirements and precise kibble/canned meal portions.',
+    description: 'WSAVA canine clinical formula: RER = 70 × (Weight in kg)^0.75. Tailored multipliers for neutered, intact, working, couch potato, weight loss programs, pregnant/lactating, and puppies.',
+    features: ['WSAVA canine RER & MER equations', 'Body Condition Score (BCS 1-9) scale', 'Custom dry kibble & wet food cup splitter', 'Weight management feeding strategy']
+  },
+  {
+    id: 'dog-cost-calculator',
+    slug: 'dog-cost-calculator',
+    path: '/tools/dog-cost-calculator',
+    petType: 'dog',
+    name: 'Dog Lifetime & Annual Cost Calculator',
+    badge: 'Budget Planner',
+    category: 'Care & Finance',
+    image: '/tools/tool-dog-cost.jpg',
+    shortDescription: 'Estimate 1st-year puppy setup expenses, recurring annual maintenance, and total 10-15 year lifetime costs.',
+    description: 'Planning to bring home a dog? Get realistic financial projections tailored by breed size (Small, Medium, Large, Giant) for food, preventative vet care, vaccines, grooming, insurance, toys, and emergency reserves.',
+    features: ['1st-Year initial puppy costs vs Annual recurring', 'Size tier variations (Toy to Giant)', 'Customizable itemized expenses (Food, Meds, Insurance)', 'Lifetime financial roadmap (10-16 years)']
+  },
+  {
+    id: 'dog-benadryl-dosage-calculator',
+    slug: 'dog-benadryl-dosage-calculator',
+    path: '/tools/dog-benadryl-dosage-calculator',
+    petType: 'dog',
+    name: 'Dog Benadryl Dosage Calculator',
+    badge: 'Vet Dosage Guide',
+    category: 'Veterinary & Medication',
+    image: '/tools/tool-dog-medicine.jpg',
+    shortDescription: 'Determine safe Diphenhydramine dosages (tablets, caplets, liquid) for canine allergies, bee stings, and travel anxiety.',
+    description: 'Veterinary standard canine dosage: 1 mg per pound of body weight (2-4 mg/kg) administered every 8 to 12 hours. Supports 25mg regular tablets, 50mg caplets, and 12.5mg/5mL liquid with critical xylitol warnings.',
+    features: ['Canine 1 mg/lb veterinary standard', '25mg tablet, 50mg caplet, and liquid formulations', 'Bee sting & acute allergic reaction protocol', 'Critical Xylitol & Pseudoephedrine warnings']
+  },
+  {
+    id: 'puppy-growth-predictor',
+    slug: 'puppy-growth-predictor',
+    path: '/tools/puppy-growth-predictor',
+    petType: 'dog',
+    name: 'Puppy Growth Predictor',
+    badge: 'Growth Curve',
+    category: 'Age & Life Stage',
+    image: '/tools/tool-puppy-growth.jpg',
+    shortDescription: 'Forecast your puppy’s adult weight and follow developmental milestones, teething, and DHPP vaccination schedule.',
+    description: 'Uses veterinary canine growth algorithms adjusted for Toy, Small, Medium, Large, and Giant breeds to predict final adult weight based on current age and weight, alongside socialization and vaccination timelines.',
+    features: ['Canine growth velocity curves by size category', 'Predicted adult weight range (lbs & kg)', 'Core DHPP & Rabies vaccine timeline', 'Teething, crate training & developmental milestones']
+  },
+  {
+    id: 'dog-size-calculator',
+    slug: 'dog-size-calculator',
+    path: '/tools/dog-size-calculator',
+    petType: 'dog',
+    name: 'Dog Size & Weight by Breed Calculator',
+    badge: 'AKC Standard',
+    category: 'Genetics & Breeds',
+    image: '/tools/tool-dog-size.jpg',
+    shortDescription: 'Compare your dog’s current size and adult weight expectations with 35+ official AKC breed standards.',
+    description: 'Explore standard adult weight ranges, shoulder height (withers), frame category, and maturity timelines across 35+ popular breeds ranging from Chihuahua and French Bulldog to Labrador and Great Dane.',
+    features: ['35+ official AKC breed standards', 'Male vs Female dimorphic adult weights', 'Shoulder height (withers) & frame category', 'Weight status assessment (Ideal, Lean, Overweight)']
   }
 ];
+
+export const CAT_TOOLS_LIST = TOOLS_LIST.filter((t) => t.petType === 'cat');
+export const DOG_TOOLS_LIST = TOOLS_LIST.filter((t) => t.petType === 'dog');
