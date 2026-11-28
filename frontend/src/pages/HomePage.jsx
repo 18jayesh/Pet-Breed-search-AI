@@ -13,8 +13,10 @@ import {
   Heart,
   HelpCircle,
   TrendingUp,
+  Calculator,
 } from 'lucide-react';
 import { CAT_BREEDS, DOG_BREEDS } from '../data/breedsData';
+import { TOOLS_LIST } from '../data/toolsData';
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -288,6 +290,71 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* SECTION: Feline Health & Clinical Tools Showcase */}
+      <section className="py-20 bg-themeDark-900 border-t border-purple-900/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-600/20 text-brand-300 text-xs font-bold uppercase tracking-wider mb-2 border border-brand-500/40">
+                <Calculator className="w-3.5 h-3.5" />
+                <span>Interactive Suite</span>
+              </div>
+              <h2 className="text-3xl font-black text-white">Cat Health & Genetics Tools</h2>
+              <p className="text-sm text-purple-200/70 mt-1">
+                Explore 7 clinical calculators for age conversion, daily calories, coat color genetics, and surgery estimates.
+              </p>
+            </div>
+            <Link
+              to="/tools"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-purple-600/30 transition"
+            >
+              <span>Explore All 7 Tools</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {TOOLS_LIST.slice(0, 3).map((tool) => (
+              <div
+                key={tool.id}
+                onClick={() => navigate(tool.path)}
+                className="glass-purple-card rounded-3xl overflow-hidden cursor-pointer group hover:scale-[1.02] hover:border-brand-500/70 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative aspect-video w-full overflow-hidden bg-themeDark-950">
+                    <img
+                      src={tool.image}
+                      alt={tool.name}
+                      onError={(e) => {
+                        e.currentTarget.src = '/tools/tool-cat-age.jpg';
+                      }}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-themeDark-950/80 backdrop-blur-md text-brand-300 border border-purple-800/60 shadow">
+                      {tool.category}
+                    </span>
+                  </div>
+                  <div className="p-5 space-y-2">
+                    <h3 className="text-lg font-bold text-white group-hover:text-brand-300 transition-colors">
+                      {tool.name}
+                    </h3>
+                    <p className="text-xs text-purple-200/70 leading-relaxed line-clamp-2">
+                      {tool.shortDescription}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-5 pt-0">
+                  <span className="text-xs font-bold text-brand-400 group-hover:text-brand-300 inline-flex items-center gap-1.5">
+                    Launch Calculator <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 4: Popular Breeds Directory Sneak Peek */}
       <section className="py-20 bg-themeDark-900 border-t border-purple-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -314,7 +381,14 @@ export default function HomePage() {
                 className="glass-purple-card rounded-2xl p-3 flex flex-col justify-between hover:scale-[1.02] transition"
               >
                 <div className="aspect-video w-full rounded-xl overflow-hidden mb-3 bg-themeDark-950">
-                  <img src={breed.image} alt={breed.name} className="w-full h-full object-cover" />
+                  <img
+                    src={breed.image}
+                    alt={breed.name}
+                    onError={(e) => {
+                      e.currentTarget.src = '/breeds/maine-coon.jpg';
+                    }}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-white truncate">{breed.name}</h4>

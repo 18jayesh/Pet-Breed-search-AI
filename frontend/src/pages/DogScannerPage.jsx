@@ -129,6 +129,9 @@ export default function DogScannerPage() {
                 <img
                   src={breed.image}
                   alt={breed.name}
+                  onError={(e) => {
+                    e.currentTarget.src = '/breeds/golden-retriever.jpg';
+                  }}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-md bg-themeDark-950/80 backdrop-blur-md text-[10px] font-bold text-amber-300">
@@ -167,7 +170,14 @@ export default function DogScannerPage() {
 
             <div className="flex flex-col sm:flex-row gap-6 items-center">
               <div className="w-36 h-36 rounded-2xl overflow-hidden flex-shrink-0 bg-themeDark-950">
-                <img src={selectedBreedModal.image} alt={selectedBreedModal.name} className="w-full h-full object-cover" />
+                <img
+                  src={selectedBreedModal.image}
+                  alt={selectedBreedModal.name}
+                  onError={(e) => {
+                    e.currentTarget.src = '/breeds/golden-retriever.jpg';
+                  }}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="space-y-1 text-center sm:text-left">
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-400">AKC / FCI Standard</span>

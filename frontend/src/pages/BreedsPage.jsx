@@ -94,6 +94,11 @@ export default function BreedsPage() {
                 <img
                   src={breed.image}
                   alt={breed.name}
+                  onError={(e) => {
+                    e.currentTarget.src = breed.type === 'cat'
+                      ? '/breeds/siamese.jpg'
+                      : '/breeds/golden-retriever.jpg';
+                  }}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <span
@@ -141,7 +146,16 @@ export default function BreedsPage() {
 
             <div className="flex flex-col sm:flex-row gap-6 items-center">
               <div className="w-36 h-36 rounded-2xl overflow-hidden flex-shrink-0 bg-themeDark-950">
-                <img src={selectedBreed.image} alt={selectedBreed.name} className="w-full h-full object-cover" />
+                <img
+                  src={selectedBreed.image}
+                  alt={selectedBreed.name}
+                  onError={(e) => {
+                    e.currentTarget.src = selectedBreed.type === 'cat'
+                      ? '/breeds/siamese.jpg'
+                      : '/breeds/golden-retriever.jpg';
+                  }}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="space-y-1 text-center sm:text-left">
                 <span className="text-xs font-bold uppercase tracking-wider text-brand-400">

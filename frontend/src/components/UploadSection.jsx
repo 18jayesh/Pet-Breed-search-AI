@@ -20,25 +20,25 @@ const DOG_SAMPLES = [
   {
     name: 'Golden Retriever',
     badge: 'Popular Purebred',
-    url: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=80',
+    url: '/breeds/golden-retriever.jpg',
     description: 'Golden dense coat & gentle dark eyes',
   },
   {
     name: 'Siberian Husky',
     badge: 'Nordic Working',
-    url: 'https://images.unsplash.com/photo-1617895153857-82fe79adfcd4?auto=format&fit=crop&w=700&q=80',
-    description: 'Distinctive facial mask & erect ears',
+    url: '/breeds/siberian-husky.jpg',
+    description: 'Distinctive facial mask, blue eyes & erect ears',
   },
   {
     name: 'German Shepherd',
     badge: 'Herding & Guard',
-    url: 'https://images.unsplash.com/photo-1605725657590-b2cf0d31b1a5?auto=format&fit=crop&w=700&q=80',
+    url: '/breeds/german-shepherd.jpg',
     description: 'Noble wedge-shaped head & alert posture',
   },
   {
     name: 'French Bulldog',
     badge: 'Companion Breed',
-    url: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=700&q=80',
+    url: '/breeds/french-bulldog.jpg',
     description: 'Iconic bat ears & compact muscular frame',
   },
 ];
@@ -47,26 +47,26 @@ const CAT_SAMPLES = [
   {
     name: 'Maine Coon',
     badge: 'Gentle Giant',
-    url: 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=700&q=80',
+    url: '/breeds/maine-coon.jpg',
     description: 'Tufted lynx-tipped ears & majestic lion ruff',
   },
   {
     name: 'Siamese Cat',
     badge: 'Oriental Pointed',
-    url: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80',
+    url: '/breeds/siamese.jpg',
     description: 'Sapphire blue eyes & striking color points',
   },
   {
     name: 'Bengal Cat',
     badge: 'Exotic Hybrid',
-    url: 'https://images.unsplash.com/photo-1647806422508-0322f33e270b?auto=format&fit=crop&w=700&q=80',
+    url: '/breeds/bengal.jpg',
     description: 'Wild vivid rosettes & sleek athletic body',
   },
   {
     name: 'British Shorthair',
     badge: 'Plush Aristocrat',
-    url: 'https://images.unsplash.com/photo-1727683024583-c7ce0cf9e691?auto=format&fit=crop&w=700&q=80',
-    description: 'Crisp dense coat & full round cheeks',
+    url: '/breeds/british-shorthair.jpg',
+    description: 'Crisp dense plush coat & full round cheeks',
   },
 ];
 

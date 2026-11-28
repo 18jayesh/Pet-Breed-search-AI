@@ -11,7 +11,7 @@ export const CAT_BREEDS = [
     energy: 'Moderate',
     grooming: 'High',
     hypoallergenic: 'No',
-    image: 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/maine-coon.jpg',
     description: 'Often called the "gentle giant", the Maine Coon is one of the largest domestic cat breeds. Known for its tufted lynx ears, bushy tail, and dog-like friendly personality.',
     funFact: 'Maine Coons love water and will often dip their paws into water bowls or join their owners near the shower!'
   },
@@ -27,7 +27,7 @@ export const CAT_BREEDS = [
     energy: 'High',
     grooming: 'Low',
     hypoallergenic: 'Low shedding',
-    image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/siamese.jpg',
     description: 'One of the oldest recognized Asian cat breeds, famous for deep sapphire-blue eyes, sleek triangular head, and striking dark color points on ears, face, and paws.',
     funFact: 'Siamese cats are famously chatty with distinct vocalizations that sound like a human conversation.'
   },
@@ -43,7 +43,7 @@ export const CAT_BREEDS = [
     energy: 'Very High',
     grooming: 'Low',
     hypoallergenic: 'Yes (low allergen protein)',
-    image: 'https://images.unsplash.com/photo-1513360309081-38f0762b40ab?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/bengal.jpg',
     description: 'A striking breed with a wild jungle cat appearance, featuring vivid rosette spots or marble patterning and a unique glitter sheen on the fur.',
     funFact: 'Bengals excel at learning tricks, playing fetch, and many love to swim or play in running tap water.'
   },
@@ -59,7 +59,7 @@ export const CAT_BREEDS = [
     energy: 'Low to Moderate',
     grooming: 'Moderate',
     hypoallergenic: 'No',
-    image: 'https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/british-shorthair.jpg',
     description: 'Known for its chunky build, dense plush coat, full round cheeks, and large expressive copper or gold eyes. The inspiration for the Cheshire Cat.',
     funFact: 'They are one of the oldest identifiable cat breeds, descended from cats brought to Britain by the Romans.'
   },
@@ -75,7 +75,7 @@ export const CAT_BREEDS = [
     energy: 'Low',
     grooming: 'Moderate',
     hypoallergenic: 'No',
-    image: 'https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/ragdoll.jpg',
     description: 'Named for its tendency to go limp and relax completely when picked up. Ragdolls have striking blue eyes and a soft, rabbit-like coat.',
     funFact: 'Ragdolls are born completely white; their color points develop gradually over the first few weeks of life.'
   },
@@ -91,7 +91,7 @@ export const CAT_BREEDS = [
     energy: 'Low',
     grooming: 'Very High (Daily)',
     hypoallergenic: 'No',
-    image: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/persian.jpg',
     description: 'Glamorous and calm with a round pansy-like face, flat muzzle, expressive round eyes, and a flowing, royal mantle of fur.',
     funFact: 'Persian cats have held the #1 or #2 most popular pedigree cat spot globally for over 100 years.'
   },
@@ -107,7 +107,7 @@ export const CAT_BREEDS = [
     energy: 'High',
     grooming: 'High (Bathing required for oils)',
     hypoallergenic: 'Low Dander (Sensitive to dander)',
-    image: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/sphynx.jpg',
     description: 'Renowned for its hairless appearance, large bat-like ears, and warm suede-like skin. Incredibly affectionate and loves cuddling for warmth.',
     funFact: 'Despite lacking fur, Sphynx cats feel like warm hot-water bottles covered in soft chamois leather!'
   },
@@ -123,7 +123,7 @@ export const CAT_BREEDS = [
     energy: 'Moderate',
     grooming: 'Moderate',
     hypoallergenic: 'No',
-    image: 'https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/scottish-fold.jpg',
     description: 'Instantly recognizable by ears that fold forward and downward, giving its head a charming, owl-like spherical contour.',
     funFact: 'All Scottish Fold cats trace back to a single white barn cat named Susie discovered in Perthshire in 1961.'
   }
@@ -142,7 +142,7 @@ export const DOG_BREEDS = [
     energy: 'High',
     grooming: 'Moderate',
     exercise: 'Daily exercise (60+ mins)',
-    image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/golden-retriever.jpg',
     description: 'One of the most beloved family and service dog breeds in the world. Eager to please, exceptionally gentle with children, and outstanding swimmers.',
     funFact: 'Golden Retrievers have "soft mouths", meaning they can retrieve eggs or delicate waterfowl without breaking them!'
   },
@@ -158,7 +158,7 @@ export const DOG_BREEDS = [
     energy: 'Very High',
     grooming: 'Moderate to High',
     exercise: 'Strenuous activity (90+ mins)',
-    image: 'https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/siberian-husky.jpg',
     description: 'Bred by the Chukchi people to pull sleds across frozen arctic expanses. Famous for striking blue or multicolored eyes, erect ears, and talkative howls.',
     funFact: 'Huskies can regulate their metabolism so they do not exhaust their glycogen stores, allowing them to run for hundreds of miles without fatigue!'
   },
@@ -174,7 +174,7 @@ export const DOG_BREEDS = [
     energy: 'High',
     grooming: 'Moderate',
     exercise: 'Rigorous mental & physical training',
-    image: 'https://images.unsplash.com/photo-1589941013453-ec89f33b5455?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/german-shepherd.jpg',
     description: 'The world standard for police, military, and search-and-rescue service. Incredibly noble, versatile, and deeply attached to their handler and family.',
     funFact: 'The German Shepherd has one of the highest cognitive learning rates of all canines, capable of mastering new commands in under 5 repetitions.'
   },
@@ -190,7 +190,7 @@ export const DOG_BREEDS = [
     energy: 'Low to Moderate',
     grooming: 'Low',
     exercise: 'Moderate short walks',
-    image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/french-bulldog.jpg',
     description: 'Featuring distinctive bat ears, a wrinkled muzzle, and a compact muscular body. They are humorous, affectionate companions that thrive in city apartments.',
     funFact: 'French Bulldogs rarely bark without reason, making them wonderful low-noise apartment dogs.'
   },
@@ -206,7 +206,7 @@ export const DOG_BREEDS = [
     energy: 'High',
     grooming: 'Moderate',
     exercise: 'Daily active play & fetch',
-    image: 'https://images.unsplash.com/photo-1591769225440-811ad7d6eab2?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/labrador-retriever.jpg',
     description: 'Held the rank of America\'s #1 most popular dog breed for over 31 consecutive years. An extraordinary companion, retriever, guide dog, and therapy animal.',
     funFact: 'Labradors have webbed toes and an "otter tail" designed like a rudder for powerful swimming.'
   },
@@ -222,7 +222,7 @@ export const DOG_BREEDS = [
     energy: 'High',
     grooming: 'High (Professional clipping)',
     exercise: 'Daily interactive exercise',
-    image: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80',
+    image: '/breeds/poodle.jpg',
     description: 'Don\'t let the hairdo fool you — Poodles are ranked the second most intelligent dog breed, originally bred as rugged duck-hunting water retrievers.',
     funFact: 'The traditional poodle haircut was designed to protect the dog\'s joints and vital organs from freezing water while leaving body fur shaved for swimming efficiency.'
   }

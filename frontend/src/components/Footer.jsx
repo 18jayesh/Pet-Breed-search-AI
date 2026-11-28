@@ -46,6 +46,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/tools" className="flex items-center gap-1.5 hover:text-white transition text-purple-200/80 font-bold">
+                  <Sparkles className="w-3.5 h-3.5 text-brand-400" />
+                  <span>Feline Health Tools Hub (7 Calculators)</span>
+                </Link>
+              </li>
+              <li>
                 <Link to="/breeds" className="flex items-center gap-1.5 hover:text-white transition text-purple-200/80">
                   <BookOpen className="w-3.5 h-3.5 text-brand-400" />
                   <span>Breed Database & Library</span>

@@ -8,6 +8,14 @@ import HomePage from './pages/HomePage';
 import DogScannerPage from './pages/DogScannerPage';
 import CatScannerPage from './pages/CatScannerPage';
 import BreedsPage from './pages/BreedsPage';
+import ToolsHubPage from './pages/ToolsHubPage';
+import CatAgeCalculatorPage from './pages/tools/CatAgeCalculatorPage';
+import CatCalorieCalculatorPage from './pages/tools/CatCalorieCalculatorPage';
+import CatCoatColorCalculatorPage from './pages/tools/CatCoatColorCalculatorPage';
+import CatSizeByBreedCalculatorPage from './pages/tools/CatSizeByBreedCalculatorPage';
+import KittenGrowthCalculatorPage from './pages/tools/KittenGrowthCalculatorPage';
+import CatBenadrylCalculatorPage from './pages/tools/CatBenadrylCalculatorPage';
+import CatSurgeryCostCalculatorPage from './pages/tools/CatSurgeryCostCalculatorPage';
 import { checkServerStatus } from './services/api';
 
 function AppLayout() {
@@ -63,6 +71,14 @@ function AppLayout() {
           <Route path="/dog-scanner" element={<DogScannerPage />} />
           <Route path="/cat-scanner" element={<CatScannerPage />} />
           <Route path="/breeds" element={<BreedsPage />} />
+          <Route path="/tools" element={<ToolsHubPage />} />
+          <Route path="/tools/cat-age-calculator" element={<CatAgeCalculatorPage />} />
+          <Route path="/tools/cat-calorie-calculator" element={<CatCalorieCalculatorPage />} />
+          <Route path="/tools/cat-coat-color-calculator" element={<CatCoatColorCalculatorPage />} />
+          <Route path="/tools/cat-size-by-breed-calculator" element={<CatSizeByBreedCalculatorPage />} />
+          <Route path="/tools/kitten-growth-calculator" element={<KittenGrowthCalculatorPage />} />
+          <Route path="/tools/cat-benadryl-dosage-calculator" element={<CatBenadrylCalculatorPage />} />
+          <Route path="/tools/cat-surgery-cost-calculator" element={<CatSurgeryCostCalculatorPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

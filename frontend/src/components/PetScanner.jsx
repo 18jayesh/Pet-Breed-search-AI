@@ -241,9 +241,7 @@ Temperament: ${analysisResult.breedInformation?.temperament?.join(', ') || 'N/A'
             <div>
               <h3 className="text-xl font-black text-white flex items-center gap-2">
                 <span>{title || (isCat ? 'Cat Breed Scanner' : 'Dog Breed Scanner')}</span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-brand-600/20 text-brand-300 border border-brand-500/30">
-                  AI Vision 3.5
-                </span>
+                
               </h3>
               <p className="text-xs text-purple-200/60 mt-0.5">
                 {subtitle ||
@@ -343,6 +341,11 @@ Temperament: ${analysisResult.breedInformation?.temperament?.join(', ') || 'N/A'
                         <img
                           src={sample.url || sample.image}
                           alt={sample.name}
+                          onError={(e) => {
+                            e.currentTarget.src = petType === 'cat'
+                              ? '/breeds/siamese.jpg'
+                              : '/breeds/golden-retriever.jpg';
+                          }}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       </div>
