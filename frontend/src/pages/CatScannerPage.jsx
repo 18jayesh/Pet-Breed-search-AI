@@ -42,7 +42,7 @@ export default function CatScannerPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <PetScanner
             petType="cat"
-          
+            samples={CAT_BREEDS.slice(0, 4)}
             title="Cat Breed Scanner Workstation"
             subtitle="Analyzes ear furnishings, facial contours, eye color genetics, and coat patterns."
           />
