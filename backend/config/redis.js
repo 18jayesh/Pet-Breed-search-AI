@@ -17,7 +17,7 @@ if (config.redisUrl) {
         },
       },
     });
-
+    
     redisClient.on('error', (err) => {
       console.warn(`[Redis Warning] ${err.message}`);
     });

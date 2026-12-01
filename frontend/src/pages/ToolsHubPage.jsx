@@ -80,7 +80,7 @@ export default function ToolsHubPage() {
           </p>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto mt-8 pt-6 border-t border-purple-900/40 text-center">
+          <div className="grid grid-cols-2 gap-4 max-w-lg mx-auto mt-8 pt-6 border-t border-purple-900/40 text-center">
             <div>
               <span className="text-2xl sm:text-3xl font-black text-white block">
                 {petFilter === 'dog' ? dogCount : petFilter === 'cat' ? catCount : totalCount}
@@ -91,10 +91,7 @@ export default function ToolsHubPage() {
               <span className="text-2xl sm:text-3xl font-black text-brand-400 block">100%</span>
               <span className="text-[11px] text-purple-300/70 uppercase tracking-wider font-semibold">Free & Instant</span>
             </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-black text-emerald-400 block">AVMA/WSAVA</span>
-              <span className="text-[11px] text-purple-300/70 uppercase tracking-wider font-semibold">Clinical Standards</span>
-            </div>
+            
           </div>
         </div>
 

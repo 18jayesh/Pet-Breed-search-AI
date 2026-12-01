@@ -80,11 +80,11 @@ app.use(errorHandler);
 // Start server
 const server = app.listen(config.port, () => {
   console.log(`===============================================`);
-  console.log(`🐾 PetVision AI Backend running on port ${config.port}`);
-  console.log(`📍 Environment: ${config.nodeEnv}`);
-  console.log(`🤖 Gemini Model: ${config.geminiModel}`);
-  console.log(`🔑 Gemini Key Configured: ${Boolean(config.geminiApiKey)}`);
-  console.log(`🛡️ Rate Limits: ${config.generalRateLimit} req / 15m (General), ${config.aiRateLimit} req / 15m (AI)`);
+  console.log(` PetVision AI Backend running on port ${config.port}`);
+  console.log(` Environment: ${config.nodeEnv}`);
+  console.log(` Gemini Model: ${config.geminiModel}`);
+  console.log(` Gemini Key Configured: ${Boolean(config.geminiApiKey)}`);
+  console.log(` Rate Limits: ${config.generalRateLimit} req / 15m (General), ${config.aiRateLimit} req / 15m (AI)`);
   console.log(`===============================================`);
 });
 

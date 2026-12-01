@@ -53,7 +53,7 @@ export default function Navbar() {
             >
               <Cat className="w-4 h-4 text-purple-600" />
               <span>Cat Scanner</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-purple-100 text-purple-700 font-bold">New</span>
+              {/* <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-purple-100 text-purple-700 font-bold">New</span> */}
             </NavLink>
 
             <NavLink

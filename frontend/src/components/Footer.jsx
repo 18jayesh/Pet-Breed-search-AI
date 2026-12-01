@@ -57,17 +57,6 @@ export default function Footer() {
                   <span>Breed Database & Library</span>
                 </Link>
               </li>
-              <li>
-                <a
-                  href="https://catscanner.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 hover:text-white transition text-purple-300/60"
-                >
-                  <span>CatScanner.org Reference</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
             </ul>
           </div>
 
