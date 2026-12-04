@@ -183,6 +183,19 @@ export const TOOLS_LIST = [
     shortDescription: 'Compare your dog’s current size and adult weight expectations with 35+ official AKC breed standards.',
     description: 'Explore standard adult weight ranges, shoulder height (withers), frame category, and maturity timelines across 35+ popular breeds ranging from Chihuahua and French Bulldog to Labrador and Great Dane.',
     features: ['35+ official AKC breed standards', 'Male vs Female dimorphic adult weights', 'Shoulder height (withers) & frame category', 'Weight status assessment (Ideal, Lean, Overweight)']
+  },
+  {
+    id: 'dog-surgery-cost-calculator',
+    slug: 'dog-surgery-cost-calculator',
+    path: '/tools/dog-surgery-cost-calculator',
+    petType: 'dog',
+    name: 'Dog Surgery Cost Calculator',
+    badge: 'Cost Estimator',
+    category: 'Veterinary & Medication',
+    image: '/tools/tool-dog-cost.jpg',
+    shortDescription: 'Estimate spay, neuter, TPLO, dental, bloat, and emergency dog surgery costs by weight, location, and clinic type.',
+    description: 'Get a realistic low-to-high price range for common canine surgeries across 7 countries, adjusted for dog weight, planned vs. emergency timing, and itemized clinical extras.',
+    features: ['9 common & emergency dog surgeries', 'Weight-adjusted anesthesia & implant factors', '7 countries & local currencies', 'Planned vs. emergency & insurance calculator']
   }
 ];
 

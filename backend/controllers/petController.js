@@ -12,7 +12,6 @@ export async function analyzePet(req, res, next) {
         },
       });
     }
-
     const { base64, mimeType, originalSize, optimizedSize } = req.validatedImage;
     const petType = req.body.petType || 'any';
 

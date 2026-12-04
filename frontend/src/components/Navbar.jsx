@@ -78,7 +78,7 @@ export default function Navbar() {
             >
               <Wrench className="w-4 h-4 text-brand-600" />
               <span>All Tools</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-brand-100 text-brand-700 font-bold">14</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-brand-100 text-brand-700 font-bold">15</span>
             </NavLink>
 
             <NavLink
@@ -157,7 +157,7 @@ export default function Navbar() {
           >
             <Wrench className="w-5 h-5 text-brand-600" />
             <span>All Tools (Dog & Cat)</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-700 font-bold ml-auto">14 Tools</span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-700 font-bold ml-auto">15 Tools</span>
           </NavLink>
           <NavLink
             to="/breeds"

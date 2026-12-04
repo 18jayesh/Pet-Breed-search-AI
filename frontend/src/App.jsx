@@ -23,6 +23,7 @@ import DogCostCalculatorPage from './pages/tools/DogCostCalculatorPage';
 import DogBenadrylCalculatorPage from './pages/tools/DogBenadrylCalculatorPage';
 import PuppyGrowthPredictorPage from './pages/tools/PuppyGrowthPredictorPage';
 import DogSizeCalculatorPage from './pages/tools/DogSizeCalculatorPage';
+import DogSurgeryCostCalculatorPage from './pages/tools/DogSurgeryCostCalculatorPage';
 import { checkServerStatus } from './services/api';
 
 function AppLayout() {
@@ -96,6 +97,7 @@ function AppLayout() {
           <Route path="/tools/dog-benadryl-dosage-calculator" element={<DogBenadrylCalculatorPage />} />
           <Route path="/tools/puppy-growth-predictor" element={<PuppyGrowthPredictorPage />} />
           <Route path="/tools/dog-size-calculator" element={<DogSizeCalculatorPage />} />
+          <Route path="/tools/dog-surgery-cost-calculator" element={<DogSurgeryCostCalculatorPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
