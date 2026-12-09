@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useCms } from '../context/cmsStore';
+import RichBlogEditor from '../components/admin/RichBlogEditor';
 import {
   adminCreateBlog,
   adminDeleteBlog,
@@ -229,6 +230,8 @@ export default function AdminDashboardPage() {
   // Blogs CMS state
   const [blogs, setBlogs] = useState([]);
   const [blogForm, setBlogForm] = useState({ ...EMPTY_BLOG });
+  const [blogSlugLocked, setBlogSlugLocked] = useState(false);
+  const [blogEditorNonce, setBlogEditorNonce] = useState(0);
   const [savingBlog, setSavingBlog] = useState(false);
 
   // Contact messages state
@@ -837,7 +840,11 @@ export default function AdminDashboardPage() {
             <aside className="lg:col-span-4 rounded-3xl bg-themeDark-900/85 border border-purple-900/50 p-4 space-y-3">
               <button
                 type="button"
-                onClick={() => setBlogForm({ ...EMPTY_BLOG })}
+                onClick={() => {
+                  setBlogForm({ ...EMPTY_BLOG });
+                  setBlogSlugLocked(false);
+                  setBlogEditorNonce((n) => n + 1);
+                }}
                 className="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition"
               >
                 <Plus className="w-4 h-4" /> Write New Blog Post
@@ -855,13 +862,15 @@ export default function AdminDashboardPage() {
                   >
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
                         setBlogForm({
                           ...post,
                           faqs: Array.isArray(post.faqs) ? post.faqs : [],
                           cta_banner: post.cta_banner || { ...EMPTY_CTA },
-                        })
-                      }
+                        });
+                        setBlogSlugLocked(true);
+                        setBlogEditorNonce((n) => n + 1);
+                      }}
                       className="w-full text-left"
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -891,19 +900,23 @@ export default function AdminDashboardPage() {
             {/* Blog Editor Form */}
             <form
               onSubmit={handleSaveBlog}
-              className="lg:col-span-8 rounded-3xl bg-themeDark-900/85 border border-purple-900/50 p-5 sm:p-7 space-y-5"
+              className="lg:col-span-8 rounded-3xl bg-slate-50 border border-slate-200 p-5 sm:p-7 space-y-5 text-slate-900 shadow-2xl"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-purple-900/40">
-                <h2 className="text-xl font-black text-white flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-brand-400" />
-                  {blogForm.id ? 'Edit Blog Post' : 'Create Blog Post'}
-                </h2>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+                    {blogForm.id ? 'Edit blog' : 'Create blog'}
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Write, review, and publish long-form content from one editor.
+                  </p>
+                </div>
                 <div className="flex items-center gap-2">
                   {blogForm.id && (
                     <button
                       type="button"
                       onClick={() => handleDeleteBlog(blogForm.id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-500/30 text-red-200 text-xs font-bold"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold transition"
                     >
                       <Trash2 className="w-3.5 h-3.5" /> Delete
                     </button>
@@ -911,7 +924,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="submit"
                     disabled={savingBlog}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 disabled:opacity-60 text-white text-xs font-bold shadow"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white text-xs font-bold shadow transition"
                   >
                     <Save className="w-4 h-4" />
                     <span>{savingBlog ? 'Saving...' : 'Save Blog Post'}</span>
@@ -919,176 +932,191 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Clean Title & Slug Card */}
+              <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4 shadow-sm">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
                     Title
                   </label>
                   <input
                     type="text"
                     required
                     value={blogForm.title}
-                    onChange={(e) => setBlogForm((p) => ({ ...p, title: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
+                    onChange={(e) => {
+                      const nextTitle = e.target.value;
+                      setBlogForm((p) => ({
+                        ...p,
+                        title: nextTitle,
+                        slug: blogSlugLocked ? p.slug : slugify(nextTitle),
+                      }));
+                    }}
+                    placeholder="How to Identify Mixed-Breed Dogs & Cats"
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-brand-500 focus:outline-none text-lg sm:text-xl font-bold text-slate-800 placeholder-slate-400"
                   />
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold uppercase text-purple-200">Slug</label>
+                    <label className="text-xs font-bold text-slate-700">Slug</label>
                     <button
                       type="button"
-                      onClick={() =>
-                        setBlogForm((p) => ({ ...p, slug: slugify(p.title) }))
-                      }
-                      className="text-[11px] font-bold text-brand-400"
+                      onClick={() => {
+                        setBlogSlugLocked(false);
+                        setBlogForm((p) => ({ ...p, slug: slugify(p.title) }));
+                      }}
+                      className="text-[11px] font-bold text-brand-600 hover:text-brand-700"
                     >
-                      Auto-generate
+                      Sync from title
                     </button>
                   </div>
                   <input
                     type="text"
                     required
                     value={blogForm.slug}
-                    onChange={(e) => setBlogForm((p) => ({ ...p, slug: e.target.value }))}
-                    placeholder="my-blog-post-slug"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
+                    onChange={(e) => {
+                      setBlogSlugLocked(true);
+                      setBlogForm((p) => ({ ...p, slug: e.target.value }));
+                    }}
+                    placeholder="how-to-identify-mixed-breed-pets"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-brand-500 focus:outline-none text-sm text-slate-700 placeholder-slate-400"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
-                    Category
-                  </label>
-                  <select
-                    value={blogForm.category}
-                    onChange={(e) => setBlogForm((p) => ({ ...p, category: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
-                  >
-                    <option value="Pet Care">Pet Care</option>
-                    <option value="Breed Science">Breed Science</option>
-                    <option value="Nutrition">Nutrition</option>
-                    <option value="Health & Safety">Health &amp; Safety</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
-                    Author
-                  </label>
-                  <input
-                    type="text"
-                    value={blogForm.author_name}
-                    onChange={(e) =>
-                      setBlogForm((p) => ({ ...p, author_name: e.target.value }))
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
-                  />
-                </div>
-                <div className="flex items-end pb-2">
-                  <label className="inline-flex items-center gap-2 text-xs font-bold text-white cursor-pointer">
+              {/* Rich Text Visual / HTML / Preview Content Editor */}
+              <RichBlogEditor
+                value={blogForm.content}
+                editorKey={`${blogForm.id || 'new'}-${blogEditorNonce}`}
+                onChange={(html) => setBlogForm((p) => ({ ...p, content: html }))}
+              />
+
+              {/* Additional Metadata, SEO, Schema, FAQs & CTA Card */}
+              <div className="rounded-2xl bg-themeDark-900 border border-purple-900/50 p-5 sm:p-6 space-y-5 text-white">
+                <h3 className="text-sm font-black uppercase tracking-wider text-purple-200 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-brand-400" />
+                  Publishing, SEO, Schema, FAQs &amp; CTA Settings
+                </h3>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
+                      Category
+                    </label>
+                    <select
+                      value={blogForm.category}
+                      onChange={(e) => setBlogForm((p) => ({ ...p, category: e.target.value }))}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
+                    >
+                      <option value="Pet Care">Pet Care</option>
+                      <option value="Breed Science">Breed Science</option>
+                      <option value="Nutrition">Nutrition</option>
+                      <option value="Health & Safety">Health &amp; Safety</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
+                      Author
+                    </label>
                     <input
-                      type="checkbox"
-                      checked={Boolean(blogForm.published)}
+                      type="text"
+                      value={blogForm.author_name}
                       onChange={(e) =>
-                        setBlogForm((p) => ({ ...p, published: e.target.checked }))
+                        setBlogForm((p) => ({ ...p, author_name: e.target.value }))
                       }
-                      className="rounded border-purple-700 text-brand-600"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
                     />
-                    <span>Published on Website</span>
-                  </label>
+                  </div>
+                  <div className="flex items-end pb-2">
+                    <label className="inline-flex items-center gap-2 text-xs font-bold text-white cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(blogForm.published)}
+                        onChange={(e) =>
+                          setBlogForm((p) => ({ ...p, published: e.target.checked }))
+                        }
+                        className="rounded border-purple-700 text-brand-600"
+                      />
+                      <span>Published on Website</span>
+                    </label>
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
-                  Excerpt
-                </label>
-                <textarea
-                  rows={2}
-                  value={blogForm.excerpt}
-                  onChange={(e) => setBlogForm((p) => ({ ...p, excerpt: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
-                  Article Content (Markdown supported: ## headings, **bold**, lists, [links](/path))
-                </label>
-                <textarea
-                  rows={8}
-                  required
-                  value={blogForm.content}
-                  onChange={(e) => setBlogForm((p) => ({ ...p, content: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white font-mono"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
-                    SEO Title
+                    Excerpt
                   </label>
-                  <input
-                    type="text"
-                    value={blogForm.seo_title}
-                    onChange={(e) => setBlogForm((p) => ({ ...p, seo_title: e.target.value }))}
+                  <textarea
+                    rows={2}
+                    value={blogForm.excerpt}
+                    onChange={(e) => setBlogForm((p) => ({ ...p, excerpt: e.target.value }))}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
                   />
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
+                      SEO Title
+                    </label>
+                    <input
+                      type="text"
+                      value={blogForm.seo_title}
+                      onChange={(e) => setBlogForm((p) => ({ ...p, seo_title: e.target.value }))}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
+                      Cover Image URL (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={blogForm.cover_image}
+                      onChange={(e) =>
+                        setBlogForm((p) => ({ ...p, cover_image: e.target.value }))
+                      }
+                      placeholder="/breeds/golden-retriever.jpg"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
+                    />
+                  </div>
+                </div>
+
                 <div>
                   <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
-                    Cover Image URL (Optional)
+                    Meta Description
                   </label>
-                  <input
-                    type="text"
-                    value={blogForm.cover_image}
+                  <textarea
+                    rows={2}
+                    value={blogForm.meta_description}
                     onChange={(e) =>
-                      setBlogForm((p) => ({ ...p, cover_image: e.target.value }))
+                      setBlogForm((p) => ({ ...p, meta_description: e.target.value }))
                     }
-                    placeholder="/breeds/golden-retriever.jpg"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
-                  Meta Description
-                </label>
-                <textarea
-                  rows={2}
-                  value={blogForm.meta_description}
-                  onChange={(e) =>
-                    setBlogForm((p) => ({ ...p, meta_description: e.target.value }))
-                  }
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-sm text-white"
+                <div>
+                  <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
+                    Blog Schema (JSON-LD)
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={blogForm.schema_json || ''}
+                    onChange={(e) => setBlogForm((p) => ({ ...p, schema_json: e.target.value }))}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-xs font-mono text-emerald-300"
+                  />
+                </div>
+
+                <FaqListEditor
+                  faqs={blogForm.faqs}
+                  onChange={(nextFaqs) => setBlogForm((p) => ({ ...p, faqs: nextFaqs }))}
+                />
+
+                <CtaBannerEditor
+                  title="Blog Post CTA Banner"
+                  value={blogForm.cta_banner}
+                  onChange={(nextCta) => setBlogForm((p) => ({ ...p, cta_banner: nextCta }))}
                 />
               </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase text-purple-200 mb-1.5">
-                  Blog Schema (JSON-LD)
-                </label>
-                <textarea
-                  rows={4}
-                  value={blogForm.schema_json || ''}
-                  onChange={(e) => setBlogForm((p) => ({ ...p, schema_json: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-xs font-mono text-emerald-300"
-                />
-              </div>
-
-              <FaqListEditor
-                faqs={blogForm.faqs}
-                onChange={(nextFaqs) => setBlogForm((p) => ({ ...p, faqs: nextFaqs }))}
-              />
-
-              <CtaBannerEditor
-                title="Blog Post CTA Banner"
-                value={blogForm.cta_banner}
-                onChange={(nextCta) => setBlogForm((p) => ({ ...p, cta_banner: nextCta }))}
-              />
             </form>
           </div>
         )}

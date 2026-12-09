@@ -2,107 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, ChevronDown, HelpCircle, User } from 'lucide-react';
 import { fetchPublicBlogBySlug } from '../services/api';
-
-function renderInlineFormatting(text) {
-  // Parse safe **bold** and [label](url) links without raw HTML injection
-  const tokens = [];
-  const pattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
-  let lastIndex = 0;
-  let match;
-  let key = 0;
-
-  while ((match = pattern.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      tokens.push(text.slice(lastIndex, match.index));
-    }
-    const token = match[0];
-    if (token.startsWith('**') && token.endsWith('**')) {
-      tokens.push(
-        <strong key={key++} className="font-bold text-white">
-          {token.slice(2, -2)}
-        </strong>
-      );
-    } else {
-      const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
-      if (linkMatch) {
-        const [, label, href] = linkMatch;
-        if (href.startsWith('/')) {
-          tokens.push(
-            <Link key={key++} to={href} className="text-brand-400 hover:underline font-semibold">
-              {label}
-            </Link>
-          );
-        } else if (href.startsWith('http://') || href.startsWith('https://')) {
-          tokens.push(
-            <a
-              key={key++}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand-400 hover:underline font-semibold"
-            >
-              {label}
-            </a>
-          );
-        } else {
-          tokens.push(label);
-        }
-      }
-    }
-    lastIndex = pattern.lastIndex;
-  }
-  if (lastIndex < text.length) {
-    tokens.push(text.slice(lastIndex));
-  }
-  return tokens;
-}
+import { toEditableHtml } from '../utils/blogContent';
 
 function ArticleBody({ content }) {
-  const blocks = (content || '').split(/\n\s*\n/);
+  const safeHtml = toEditableHtml(content);
   return (
-    <div className="space-y-4 text-sm sm:text-base text-purple-100/85 leading-relaxed">
-      {blocks.map((block, idx) => {
-        const trimmed = block.trim();
-        if (!trimmed) return null;
-
-        if (trimmed.startsWith('### ')) {
-          return (
-            <h3 key={idx} className="text-lg sm:text-xl font-bold text-white pt-3">
-              {renderInlineFormatting(trimmed.slice(4))}
-            </h3>
-          );
-        }
-        if (trimmed.startsWith('## ')) {
-          return (
-            <h2 key={idx} className="text-xl sm:text-2xl font-black text-white pt-4">
-              {renderInlineFormatting(trimmed.slice(3))}
-            </h2>
-          );
-        }
-
-        const lines = trimmed.split('\n');
-        if (lines.every((l) => l.trim().startsWith('- ') || l.trim().startsWith('* '))) {
-          return (
-            <ul key={idx} className="list-disc pl-6 space-y-2">
-              {lines.map((l, li) => (
-                <li key={li}>{renderInlineFormatting(l.trim().slice(2))}</li>
-              ))}
-            </ul>
-          );
-        }
-        if (lines.every((l) => /^\d+\.\s/.test(l.trim()))) {
-          return (
-            <ol key={idx} className="list-decimal pl-6 space-y-2">
-              {lines.map((l, li) => (
-                <li key={li}>{renderInlineFormatting(l.trim().replace(/^\d+\.\s/, ''))}</li>
-              ))}
-            </ol>
-          );
-        }
-
-        return <p key={idx}>{renderInlineFormatting(trimmed)}</p>;
-      })}
-    </div>
+    <div
+      className="text-sm sm:text-base text-purple-100/85 leading-relaxed [&_h1]:text-3xl [&_h1]:font-black [&_h1]:text-white [&_h1]:mt-6 [&_h1]:mb-3 [&_h2]:text-2xl [&_h2]:font-black [&_h2]:text-white [&_h2]:mt-6 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-white [&_h3]:mt-5 [&_h3]:mb-2 [&_h4]:text-lg [&_h4]:font-bold [&_h4]:text-white [&_h4]:mt-4 [&_h4]:mb-2 [&_h5]:text-base [&_h5]:font-bold [&_h5]:text-white [&_h5]:mt-3 [&_h5]:mb-1.5 [&_h6]:text-sm [&_h6]:font-bold [&_h6]:uppercase [&_h6]:text-brand-300 [&_h6]:mt-3 [&_h6]:mb-1.5 [&_p]:my-3 [&_strong]:font-bold [&_strong]:text-white [&_b]:font-bold [&_b]:text-white [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-3 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-3 [&_ol]:space-y-1.5 [&_blockquote]:border-l-4 [&_blockquote]:border-brand-500 [&_blockquote]:bg-themeDark-950/60 [&_blockquote]:px-4 [&_blockquote]:py-2.5 [&_blockquote]:rounded-r-xl [&_blockquote]:italic [&_blockquote]:text-purple-200 [&_blockquote]:my-4 [&_pre]:bg-slate-950 [&_pre]:border [&_pre]:border-purple-900/50 [&_pre]:text-emerald-300 [&_pre]:p-4 [&_pre]:rounded-xl [&_pre]:font-mono [&_pre]:text-xs [&_pre]:my-4 [&_pre]:overflow-x-auto [&_a]:text-brand-400 [&_a]:underline hover:[&_a]:text-brand-300 [&_img]:max-w-full [&_img]:rounded-2xl [&_img]:my-4 [&_hr]:border-purple-900/60 [&_hr]:my-6 [&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_th]:border [&_th]:border-purple-800/60 [&_th]:bg-themeDark-950 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-white [&_th]:font-bold [&_td]:border [&_td]:border-purple-900/50 [&_td]:px-3 [&_td]:py-2"
+      dangerouslySetInnerHTML={{ __html: safeHtml }}
+    />
   );
 }
 
