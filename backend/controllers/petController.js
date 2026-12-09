@@ -39,7 +39,7 @@ export function getHealth(req, res) {
     status: 'ok',
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
-    service: 'PetVision AI Backend',
+    service: 'What Is My Pet Breed Backend',
   });
 }
 
@@ -60,9 +60,9 @@ export function getReadiness(req, res) {
 
 export function getApiInfo(req, res) {
   return res.status(200).json({
-    name: 'PetVision AI API',
-    tagline: "Discover Your Pet's Breed with AI",
-    version: '1.0.0',
+    name: 'What Is My Pet Breed API',
+    tagline: "Discover Your Pet's Breed with AI & Care Tools",
+    version: '2.0.0',
     documentation: {
       endpoints: [
         {

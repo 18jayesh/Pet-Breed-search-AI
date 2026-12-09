@@ -426,7 +426,7 @@ export default function DogAgeCalculatorPage() {
           title="Dog Age Calculator: How Old Is Your Dog in Human Years?"
           category="Age & Life Stage"
           badge="Size-Based AVMA Guideline"
-          description="Enter your dog's age and size to see how old they are in human years. The PetVision.ai dog age calculator uses a size-based method, because a Chihuahua and a Great Dane don't age at the same speed. You'll also see your dog's life stage and roughly when they become a senior."
+          description="Enter your dog's age and size to see how old they are in human years. The What Is My Pet Breed dog age calculator uses a size-based method, because a Chihuahua and a Great Dane don't age at the same speed. You'll also see your dog's life stage and roughly when they become a senior."
         />
 
         {/* Calculator Grid */}

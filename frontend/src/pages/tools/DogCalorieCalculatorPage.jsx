@@ -330,7 +330,7 @@ export default function DogCalorieCalculatorPage() {
           title="Dog Calorie Calculator: How Many Calories Does Your Dog Need Per Day?"
           category="Nutrition & Health"
           badge="WSAVA RER & MER • lb & kg"
-          description="Find out how many calories your dog needs each day in a few seconds. Enter your dog's weight, life stage and goal, and the PetVision.ai dog calorie calculator gives you a daily calorie target. It also works out a treat allowance and turns the result into cups or grams of your dog's food."
+          description="Find out how many calories your dog needs each day in a few seconds. Enter your dog's weight, life stage and goal, and the What Is My Pet Breed dog calorie calculator gives you a daily calorie target. It also works out a treat allowance and turns the result into cups or grams of your dog's food."
         />
 
         {/* Workstation Grid */}

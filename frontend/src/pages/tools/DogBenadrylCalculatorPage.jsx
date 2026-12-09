@@ -272,7 +272,7 @@ export default function DogBenadrylCalculatorPage() {
           title="Dog Benadryl Dosage Calculator: How Much Benadryl Can My Dog Have?"
           category="Veterinary & Medication"
           badge="Plain Diphenhydramine Only"
-          description="Enter your dog's weight to find a typical Benadryl (diphenhydramine) dose. The PetVision.ai calculator shows the dose in milligrams and converts it into tablets or millilitres of liquid. It works in pounds or kilograms. Talk to your vet first—Benadryl isn't safe for every dog, and some products sold as 'Benadryl' contain different drugs."
+          description="Enter your dog's weight to find a typical Benadryl (diphenhydramine) dose. The What Is My Pet Breed calculator shows the dose in milligrams and converts it into tablets or millilitres of liquid. It works in pounds or kilograms. Talk to your vet first—Benadryl isn't safe for every dog, and some products sold as 'Benadryl' contain different drugs."
         />
 
         {/* Workstation Grid */}

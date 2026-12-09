@@ -34,7 +34,7 @@ export default function HowItWorks() {
             Simple 3-Step Process
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            How PetVision AI Works
+            How What Is My Pet Breed Works
           </h2>
           <p className="mt-3 text-slate-400 text-sm sm:text-base">
             No registration, no waitlists, and no complex forms. Get scientific breed insights in just a few clicks.

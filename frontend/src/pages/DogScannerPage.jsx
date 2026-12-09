@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import PetScanner from '../components/PetScanner';
@@ -25,7 +25,7 @@ const SEO_DESCRIPTION =
 const POPULAR_CALCULATORS = [
   {
     id: 'dog-age',
-    emoji: 'ðŸŽ‚',
+    emoji: '🎂',
     name: 'Dog Age Calculator',
     description: "Convert dog years to human years, adjusted for your dog's size.",
     cta: 'Calculate age',
@@ -33,7 +33,7 @@ const POPULAR_CALCULATORS = [
   },
   {
     id: 'puppy-weight',
-    emoji: 'ðŸ“ˆ',
+    emoji: '📈',
     name: 'Puppy Weight Calculator',
     description: 'Estimate how big your puppy will be as an adult.',
     cta: 'Predict size',
@@ -41,7 +41,7 @@ const POPULAR_CALCULATORS = [
   },
   {
     id: 'dog-food',
-    emoji: 'ðŸ¥£',
+    emoji: '🥣',
     name: 'Dog Food Calculator',
     description: 'Find out how much to feed each day in cups or grams.',
     cta: 'Work out portions',
@@ -49,7 +49,7 @@ const POPULAR_CALCULATORS = [
   },
   {
     id: 'dog-calorie',
-    emoji: 'âš–ï¸',
+    emoji: '⚖️',
     name: 'Dog Calorie Calculator',
     description: 'See how many calories your dog needs for its weight and activity level.',
     cta: 'Check calories',
@@ -57,7 +57,7 @@ const POPULAR_CALCULATORS = [
   },
   {
     id: 'dog-surgery-cost',
-    emoji: 'ðŸ¥',
+    emoji: '🏥',
     name: 'Dog Surgery Cost Calculator',
     description: 'Estimate the price of common operations before you visit the vet.',
     cta: 'Estimate costs',
@@ -237,7 +237,7 @@ const WHICH_CALCULATOR_ROWS = [
     path: '/tools/dog-surgery-cost-calculator',
   },
   {
-    question: '"Can my dog afford to be with meâ€¦ or can I afford a dog?"',
+    question: '"Can my dog afford to be with me… or can I afford a dog?"',
     tool: 'Dog Ownership Cost Calculator',
     path: '/tools/dog-cost-calculator',
   },
@@ -245,23 +245,23 @@ const WHICH_CALCULATOR_ROWS = [
 
 const LIFE_STAGES = [
   {
-    emoji: 'ðŸ¶',
+    emoji: '🐶',
     title: 'New puppy',
     description:
       'Track growth, plan meals and estimate adult size, so you can choose the right food, crate and bed.',
   },
   {
-    emoji: 'ðŸ•',
+    emoji: '🐕',
     title: 'Adult dog',
     description: 'Keep feeding and weight on track as activity levels change.',
   },
   {
-    emoji: 'ðŸ¦®',
+    emoji: '🦮',
     title: 'Senior dog',
     description: "Check your dog's age in human years, adjust calories and plan for vet costs.",
   },
   {
-    emoji: 'ðŸ¤°',
+    emoji: '🤰',
     title: 'Expecting a litter',
     description: 'Work out the due date and prepare for the big day.',
   },
@@ -270,7 +270,7 @@ const LIFE_STAGES = [
 const WORLDWIDE_FEATURES = [
   'Switch between pounds and kilograms',
   'Measure food in cups or grams',
-  'See temperatures in Â°F or Â°C',
+  'See temperatures in °F or °C',
   'See cost estimates in your local currency, where the tool supports it',
 ];
 
@@ -390,7 +390,7 @@ export default function DogScannerPage() {
 
   const handleUpcomingCalculatorClick = (toolName) => {
     toast(`${toolName} is coming soon! Try our available calculators below.`, {
-      icon: 'ðŸ¾',
+      icon: '🐾',
     });
   };
 
@@ -426,7 +426,7 @@ export default function DogScannerPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-black uppercase tracking-wider mb-6">
             <Calculator className="w-4 h-4 text-amber-400" />
-            <span>PetVision.ai Dog Calculators</span>
+            <span>What Is My Pet Breed Dog Calculators</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tight leading-[1.08]">
@@ -434,7 +434,7 @@ export default function DogScannerPage() {
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-purple-200/80 max-w-3xl mx-auto leading-relaxed">
-            <strong className="text-white">PetVision.ai</strong> is a set of free online dog calculators for pet
+            <strong className="text-white">What Is My Pet Breed</strong> is a set of free online dog calculators for pet
             owners. Work out your dog&apos;s age in human years, how big your puppy will get, how much to feed,
             whether your dog is a healthy weight, and what vet care might cost. Enter a few details and get a clear
             answer in seconds.
@@ -469,7 +469,7 @@ export default function DogScannerPage() {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleScrollToCategories();
                 }}
-                placeholder="Search calculatorsâ€¦"
+                placeholder="Search calculators…"
                 aria-label="Search dog calculators"
                 className="w-full pl-11 pr-10 py-3.5 rounded-full bg-themeDark-950/90 border border-purple-700/60 text-sm text-white placeholder-purple-300/50 focus:outline-none focus:border-amber-400 shadow-lg"
               />
@@ -727,7 +727,7 @@ export default function DogScannerPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-themeDark-950/80 border-b border-purple-900/50 text-xs uppercase tracking-wider text-amber-300">
-                    <th className="py-4 px-5 font-black">If you&apos;re askingâ€¦</th>
+                    <th className="py-4 px-5 font-black">If you&apos;re asking…</th>
                     <th className="py-4 px-5 font-black">Use this tool</th>
                   </tr>
                 </thead>
@@ -832,7 +832,7 @@ export default function DogScannerPage() {
               <Sparkles className="w-3.5 h-3.5" />
               <span>Built for Pet Parents</span>
             </div>
-            <h2 className="text-2xl font-black text-white">Why Use PetVision.ai Dog Calculators?</h2>
+            <h2 className="text-2xl font-black text-white">Why Use What Is My Pet Breed Dog Calculators?</h2>
             <p className="text-sm text-purple-200/80">
               There are plenty of calculators online. Here&apos;s what we focus on:
             </p>
@@ -936,7 +936,7 @@ export default function DogScannerPage() {
           <div className="pt-4 border-t border-purple-900/40 flex items-center justify-center gap-2 text-xs text-purple-300/75 max-w-2xl mx-auto">
             <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
             <p>
-              PetVision.ai calculators give general estimates for education and planning. They do not replace advice,
+              What Is My Pet Breed calculators give general estimates for education and planning. They do not replace advice,
               diagnosis or treatment from a veterinarian.
             </p>
           </div>

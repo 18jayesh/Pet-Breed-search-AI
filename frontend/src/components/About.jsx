@@ -32,7 +32,7 @@ export default function About() {
           {/* Left Column: Mission */}
           <div className="lg:col-span-6 space-y-6">
             <span className="text-xs font-bold uppercase tracking-widest text-brand-400 block">
-              About PetVision AI
+              About What Is My Pet Breed
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
               Bridging Cutting-Edge Vision AI with Responsible Pet Care
@@ -42,7 +42,7 @@ export default function About() {
               about the subtle traits that make their dog or cat unique.
             </p>
             <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-              PetVision AI was built to demystify breed composition instantly using Google Gemini's
+              What Is My Pet Breed was built to demystify breed composition instantly using Google Gemini's
               multimodal visual architecture. Whether you have a purebred companion or a charming mixed-breed
               rescue, our mission is to provide actionable knowledge that enriches your bond and fosters
               happier, healthier animal lives.

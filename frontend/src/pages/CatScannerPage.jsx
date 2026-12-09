@@ -200,7 +200,7 @@ const FAQ_ITEMS = [
   {
     question: '5. Do I need to sign up or download an app?',
     answer:
-      'No. PetVision AI runs in the web browser on your phone or computer. You do not need an account, password, or email address.',
+      'No. What Is My Pet Breed runs in the web browser on your phone or computer. You do not need an account, password, or email address.',
   },
   {
     question: '6. Why do different photos yield different results?',
@@ -260,7 +260,7 @@ export default function CatScannerPage() {
 
           <p className="mt-5 text-base sm:text-lg text-purple-200/80 max-w-3xl mx-auto leading-relaxed">
             Are you wondering, &ldquo;What breed is my cat?&rdquo; Upload a photo, and{' '}
-            <strong className="text-white">PetVision AI</strong> will tell you in seconds. Our AI-powered cat breed
+            <strong className="text-white">What Is My Pet Breed</strong> will tell you in seconds. Our AI-powered cat breed
             identifier analyzes your cat&apos;s face, ears, eyes, fur, and body, comparing them against over 70
             different cat breeds. It then displays the closest match, along with a &lsquo;confidence score&rsquo; (an
             indicator of accuracy).
@@ -317,7 +317,7 @@ export default function CatScannerPage() {
             with those of known breeds.
           </p>
           <p className="text-sm sm:text-base text-purple-200/80 leading-relaxed">
-            PetVision AI uses Google Gemini&apos;s vision technology for this task. This tool provides you with a
+            What Is My Pet Breed uses Google Gemini&apos;s vision technology for this task. This tool provides you with a
             possible breed of cat, its confidence percentage, and a brief description of that breed. It&apos;s a quick
             and easy way to learn more about your cat, without any guesswork.
           </p>
@@ -484,7 +484,7 @@ export default function CatScannerPage() {
             them &ldquo;moggies.&rdquo; These cats may still resemble specific breeds.
           </p>
           <p className="text-sm sm:text-base text-purple-200/80 leading-relaxed">
-            If your cat is of mixed ancestry, PetVision AI identifies the breed it most closely resembles. A confidence
+            If your cat is of mixed ancestry, What Is My Pet Breed identifies the breed it most closely resembles. A confidence
             score helps you gauge the strength of that match.
           </p>
           <p className="text-sm sm:text-base text-purple-200/80 leading-relaxed">
@@ -541,16 +541,16 @@ export default function CatScannerPage() {
 
       {/* 10. WHY USE PETVISION AI? & 11. WHO USES A CAT BREED IDENTIFIER? */}
       <section className="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Why Use PetVision AI */}
+        {/* Why Use What Is My Pet Breed */}
         <div className="lg:col-span-7 glass-purple-card rounded-3xl p-7 space-y-5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-600/20 border border-brand-500/40 text-brand-300 text-xs font-bold uppercase tracking-wider">
             <Lock className="w-3.5 h-3.5" />
             <span>Private & Free</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white">Why Use PetVision AI?</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-white">Why Use What Is My Pet Breed?</h2>
           <p className="text-sm text-purple-200/80 leading-relaxed">
             Plenty of cat identifier apps ask you to install something or pay for a subscription before you can scan.
-            PetVision AI keeps it simple.
+            What Is My Pet Breed keeps it simple.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {WHY_PETVISION_POINTS.map((point) => (
@@ -590,7 +590,7 @@ export default function CatScannerPage() {
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white">Have a Dog Too? Try the Dog Breed Lab</h2>
             <p className="text-xs sm:text-sm text-purple-200/80 leading-relaxed">
-              PetVision AI isn&apos;t just for cats. Switch to the Dog Breed Lab to identify your dog from a photo. It
+              What Is My Pet Breed isn&apos;t just for cats. Switch to the Dog Breed Lab to identify your dog from a photo. It
               covers 350+ dog breeds, including purebreds and mixes, and checks skull shape, ear carriage, muzzle
               length and coat texture.
             </p>

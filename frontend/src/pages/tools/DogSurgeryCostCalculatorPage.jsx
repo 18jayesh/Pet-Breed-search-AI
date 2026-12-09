@@ -369,7 +369,7 @@ export default function DogSurgeryCostCalculatorPage() {
           title="Dog Surgery Cost Calculator: How Much Will Your Dog's Operation Cost?"
           category="Costs & Planning"
           badge="Size • Location • Clinic"
-          description="Has your vet said your dog needs an operation? Use the PetVision.ai dog surgery cost calculator to get a realistic price range before you talk money with your clinic. Choose the surgery, your dog's size and where you live, and see a low-to-high estimate with a breakdown of what makes up the bill."
+          description="Has your vet said your dog needs an operation? Use the What Is My Pet Breed dog surgery cost calculator to get a realistic price range before you talk money with your clinic. Choose the surgery, your dog's size and where you live, and see a low-to-high estimate with a breakdown of what makes up the bill."
         />
 
         {/* Workstation Grid */}
@@ -867,7 +867,7 @@ export default function DogSurgeryCostCalculatorPage() {
         {/* WHY USE THIS CALCULATOR */}
         <section className="glass-purple-card rounded-3xl p-7 sm:p-10 mb-14 space-y-5">
           <h2 className="text-2xl sm:text-3xl font-black text-white">
-            Why Use the PetVision.ai Vet Surgery Cost Calculator?
+            Why Use the What Is My Pet Breed Vet Surgery Cost Calculator?
           </h2>
           <p className="text-sm text-purple-200/80">
             A vet bill can be a shock, especially when you&apos;re already worried about your dog. This tool helps you go

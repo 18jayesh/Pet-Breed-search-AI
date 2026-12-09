@@ -15,7 +15,6 @@ import {
   TrendingUp,
   Calculator,
 } from 'lucide-react';
-import { CAT_BREEDS, DOG_BREEDS } from '../data/breedsData';
 import { TOOLS_LIST } from '../data/toolsData';
 
 export default function HomePage() {
@@ -248,7 +247,7 @@ export default function HomePage() {
             <span className="text-xs font-bold uppercase tracking-widest text-brand-400 mb-2 block">
               3-STEP RECOGNITION
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">How PetVision AI Works</h2>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">How What Is My Pet Breed Works</h2>
             <p className="mt-3 text-purple-200/60 text-sm sm:text-base">
               Identify any dog or cat breed from your device's photo roll in under 3 seconds.
             </p>
@@ -355,47 +354,73 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 4: Popular Breeds Directory Sneak Peek */}
+      {/* SECTION 4: Resources & Support Highlights */}
       <section className="py-20 bg-themeDark-900 border-t border-purple-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-brand-400 block mb-1">
-                ENCYCLOPEDIA LIBRARY
+                GUIDES &amp; RESOURCES
               </span>
-              <h2 className="text-3xl font-black text-white">Popular Cataloged Breeds</h2>
+              <h2 className="text-3xl font-black text-white">Explore Pet Care Resources</h2>
             </div>
             <Link
-              to="/breeds"
+              to="/blogs"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold bg-themeDark-800 text-purple-200 hover:text-white border border-purple-800/60 hover:border-brand-500 transition"
             >
-              <span>Explore All Breeds</span>
+              <span>Read All Blogs</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {CAT_BREEDS.slice(0, 2).concat(DOG_BREEDS.slice(0, 2)).map((breed, idx) => (
-              <div
-                key={idx}
-                className="glass-purple-card rounded-2xl p-3 flex flex-col justify-between hover:scale-[1.02] transition"
-              >
-                <div className="aspect-video w-full rounded-xl overflow-hidden mb-3 bg-themeDark-950">
-                  <img
-                    src={breed.image}
-                    alt={breed.name}
-                    onError={(e) => {
-                      e.currentTarget.src = '/breeds/maine-coon.jpg';
-                    }}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-white truncate">{breed.name}</h4>
-                  <p className="text-[11px] text-purple-300/60 line-clamp-1">{breed.origin}</p>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <Link
+              to="/blogs"
+              className="glass-purple-card rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition group"
+            >
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-400">Editorial</span>
+                <h3 className="text-lg font-bold text-white mt-2 group-hover:text-brand-300 transition">Pet Care &amp; Breed Blogs</h3>
+                <p className="text-xs text-purple-200/70 mt-2 leading-relaxed">
+                  Evidence-backed guides on mixed-breed identification, nutrition, coat genetics, and senior pet care.
+                </p>
               </div>
-            ))}
+              <span className="mt-5 text-xs font-bold text-brand-400 inline-flex items-center gap-1.5">
+                Browse Articles <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
+
+            <Link
+              to="/about"
+              className="glass-purple-card rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition group"
+            >
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-400">Our Mission</span>
+                <h3 className="text-lg font-bold text-white mt-2 group-hover:text-brand-300 transition">About What Is My Pet Breed</h3>
+                <p className="text-xs text-purple-200/70 mt-2 leading-relaxed">
+                  Learn how our privacy-first AI scanner works in-memory without storing photos or requiring accounts.
+                </p>
+              </div>
+              <span className="mt-5 text-xs font-bold text-brand-400 inline-flex items-center gap-1.5">
+                About Us <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
+
+            <Link
+              to="/contact"
+              className="glass-purple-card rounded-2xl p-6 flex flex-col justify-between hover:border-brand-500/60 transition group"
+            >
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-400">Get In Touch</span>
+                <h3 className="text-lg font-bold text-white mt-2 group-hover:text-brand-300 transition">Contact Our Team</h3>
+                <p className="text-xs text-purple-200/70 mt-2 leading-relaxed">
+                  Have feedback on a breed scan or want a new dog or cat calculator added? Send us a direct message.
+                </p>
+              </div>
+              <span className="mt-5 text-xs font-bold text-brand-400 inline-flex items-center gap-1.5">
+                Contact Us <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>

@@ -208,7 +208,7 @@ export default function PetScanner({ petType = 'cat', samples = [], title, subti
 
   const handleCopySummary = () => {
     if (!analysisResult) return;
-    const textToCopy = `🐾 PetVision AI Breed Identification
+    const textToCopy = `🐾 What Is My Pet Breed Breed Identification
 Breed: ${analysisResult.breed} (${analysisResult.breedCategory})
 Match Confidence: ${analysisResult.confidence}%
 Type: ${analysisResult.animalType.toUpperCase()}

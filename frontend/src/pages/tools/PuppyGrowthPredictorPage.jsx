@@ -335,7 +335,7 @@ export default function PuppyGrowthPredictorPage() {
           title="Puppy Growth Calculator: How Big Will Your Puppy Get?"
           category="Puppy Development"
           badge="Size-Group Growth Curve"
-          description="Enter your puppy's age and current weight to estimate their adult size. The PetVision.ai puppy growth calculator compares your pup with typical growth curves for toy, small, medium, large and giant dogs. You'll get a predicted adult weight range, how grown your puppy is now, and roughly when they'll stop growing."
+          description="Enter your puppy's age and current weight to estimate their adult size. The What Is My Pet Breed puppy growth calculator compares your pup with typical growth curves for toy, small, medium, large and giant dogs. You'll get a predicted adult weight range, how grown your puppy is now, and roughly when they'll stop growing."
         />
 
         {/* Workstation Grid */}

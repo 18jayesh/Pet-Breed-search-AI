@@ -2,11 +2,15 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
+import cookieParser from 'cookie-parser';
 import { config } from './config/env.js';
+import { initDatabase } from './config/db.js';
 import { generalLimiter } from './middlewares/rateLimiter.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import petRoutes from './routes/petRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import { publicCmsRouter, adminCmsRouter } from './routes/cmsRoutes.js';
 
 const app = express();
 
@@ -45,10 +49,12 @@ app.use(
       return callback(new Error(`CORS policy does not allow access from origin: ${origin}`));
     },
     credentials: true,
-    methods: ['GET', 'POST', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   })
 );
+
+app.use(cookieParser());
 
 // Body parsers (JSON & URL-encoded)
 app.use(express.json({ limit: '1mb' }));
@@ -62,6 +68,11 @@ app.use('/api/v1', healthRoutes);
 
 // Pet Recognition AI Routes
 app.use('/api/v1/pet', petRoutes);
+
+// Admin Auth & CMS Routes
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/cms', publicCmsRouter);
+app.use('/api/v1/admin', adminCmsRouter);
 
 // 404 Catch-all handler
 app.use((req, res) => {
@@ -77,14 +88,17 @@ app.use((req, res) => {
 // Centralized error handler
 app.use(errorHandler);
 
+// Initialize PostgreSQL schema & seed defaults
+initDatabase();
+
 // Start server
 const server = app.listen(config.port, () => {
   console.log(`===============================================`);
-  console.log(` PetVision AI Backend running on port ${config.port}`);
+  console.log(` What Is My Pet Breed Backend running on port ${config.port}`);
   console.log(` Environment: ${config.nodeEnv}`);
   console.log(` Gemini Model: ${config.geminiModel}`);
   console.log(` Gemini Key Configured: ${Boolean(config.geminiApiKey)}`);
-  console.log(` Rate Limits: ${config.generalRateLimit} req / 15m (General), ${config.aiRateLimit} req / 15m (AI)`);
+  console.log(` Rate Limits: ${config.generalRateLimit} req / 15m (General), ${config.aiRateLimit} req / 15m (AI), ${config.adminLoginRateLimit} req / 15m (Admin Login)`);
   console.log(`===============================================`);
 });
 

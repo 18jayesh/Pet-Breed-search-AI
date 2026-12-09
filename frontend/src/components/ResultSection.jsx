@@ -58,7 +58,7 @@ export default function ResultSection({
   const isDog = animalType === 'dog';
 
   const handleCopySummary = () => {
-    const textToCopy = `🐾 PetVision AI Breed Identification
+    const textToCopy = `🐾 What Is My Pet Breed Breed Identification
 Breed: ${breed} (${breedCategory})
 Match Confidence: ${confidence}%
 Type: ${animalType.toUpperCase()}
@@ -89,7 +89,7 @@ Temperament: ${breedInformation?.temperament?.join(', ') || 'N/A'}`;
 
             <p className="text-base text-slate-300 max-w-lg mx-auto mb-8 leading-relaxed">
               {statusMessage ||
-                'PetVision AI is specially trained for domestic dogs and cats. Please provide a clear photograph of a canine or feline.'}
+                'What Is My Pet Breed is specially trained for domestic dogs and cats. Please provide a clear photograph of a canine or feline.'}
             </p>
 
             {previewUrl && (
@@ -558,7 +558,7 @@ Temperament: ${breedInformation?.temperament?.join(', ') || 'N/A'}`;
                 'AI-powered breed identification is an estimate. Results may vary depending on image quality, breed similarity, and mixed-breed characteristics.'}
             </p>
             <p className="text-[11px] text-slate-500">
-              PetVision AI does not provide veterinary medical advice or lineage certification. Always consult a licensed veterinarian for medical guidance.
+              What Is My Pet Breed does not provide veterinary medical advice or lineage certification. Always consult a licensed veterinarian for medical guidance.
             </p>
           </div>
         </div>

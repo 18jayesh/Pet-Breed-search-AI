@@ -1,24 +1,45 @@
 version: '3.8'
 
 services:
+  # PostgreSQL Database for CMS, Blogs, SEO/Schema & Admin Auth
+  postgres:
+    image: postgres:16-alpine
+    container_name: wimpb-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - POSTGRES_DB=${POSTGRES_DB:-whatismypetbreed}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - wimpb-net
+
   # Optional distributed Redis store for cross-instance rate limiting
   redis:
     image: redis:7-alpine
-    container_name: petvision-redis
+    container_name: wimpb-redis
     restart: unless-stopped
     ports:
       - "6379:6379"
     volumes:
       - redis_data:/data
     networks:
-      - petvision-net
+      - wimpb-net
 
   # Backend Instance 1
   backend-1:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: petvision-backend-1
+    container_name: wimpb-backend-1
     restart: unless-stopped
     ports:
       - "5001:5000"
@@ -31,20 +52,28 @@ services:
       - MAX_FILE_SIZE=5242880
       - GENERAL_RATE_LIMIT=100
       - AI_RATE_LIMIT=5
+      - ADMIN_LOGIN_RATE_LIMIT=5
       - RATE_LIMIT_WINDOW_MS=900000
       - REDIS_URL=redis://redis:6379
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-whatismypetbreed}
+      - JWT_SECRET=${JWT_SECRET:-change_this_jwt_secret_in_production}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@whatismypetbreed.com}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-Admin@PetBreed2025!}
       - TRUST_PROXY=true
     depends_on:
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     networks:
-      - petvision-net
+      - wimpb-net
 
   # Backend Instance 2
   backend-2:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: petvision-backend-2
+    container_name: wimpb-backend-2
     restart: unless-stopped
     ports:
       - "5002:5000"
@@ -57,20 +86,28 @@ services:
       - MAX_FILE_SIZE=5242880
       - GENERAL_RATE_LIMIT=100
       - AI_RATE_LIMIT=5
+      - ADMIN_LOGIN_RATE_LIMIT=5
       - RATE_LIMIT_WINDOW_MS=900000
       - REDIS_URL=redis://redis:6379
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-whatismypetbreed}
+      - JWT_SECRET=${JWT_SECRET:-change_this_jwt_secret_in_production}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@whatismypetbreed.com}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-Admin@PetBreed2025!}
       - TRUST_PROXY=true
     depends_on:
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     networks:
-      - petvision-net
+      - wimpb-net
 
   # Backend Instance 3
   backend-3:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: petvision-backend-3
+    container_name: wimpb-backend-3
     restart: unless-stopped
     ports:
       - "5003:5000"
@@ -83,28 +120,36 @@ services:
       - MAX_FILE_SIZE=5242880
       - GENERAL_RATE_LIMIT=100
       - AI_RATE_LIMIT=5
+      - ADMIN_LOGIN_RATE_LIMIT=5
       - RATE_LIMIT_WINDOW_MS=900000
       - REDIS_URL=redis://redis:6379
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-whatismypetbreed}
+      - JWT_SECRET=${JWT_SECRET:-change_this_jwt_secret_in_production}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@whatismypetbreed.com}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-Admin@PetBreed2025!}
       - TRUST_PROXY=true
     depends_on:
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     networks:
-      - petvision-net
+      - wimpb-net
 
   # Frontend Application
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: petvision-frontend
+    container_name: wimpb-frontend
     restart: unless-stopped
     networks:
-      - petvision-net
+      - wimpb-net
 
   # Nginx Reverse Proxy and Load Balancer
   nginx:
     image: nginx:alpine
-    container_name: petvision-nginx
+    container_name: wimpb-nginx
     restart: unless-stopped
     ports:
       - "80:80"
@@ -116,11 +161,12 @@ services:
       - backend-3
       - frontend
     networks:
-      - petvision-net
+      - wimpb-net
 
 networks:
-  petvision-net:
+  wimpb-net:
     driver: bridge
 
 volumes:
   redis_data:
+  postgres_data:

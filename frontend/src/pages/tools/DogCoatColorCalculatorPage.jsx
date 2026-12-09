@@ -523,7 +523,7 @@ export default function DogCoatColorCalculatorPage() {
           title="Dog Coat Color Genetics Calculator: Predict Your Puppies' Colors"
           category="Genetics & Breeds"
           badge="7 Loci • Color & DNA Mode"
-          description="Wondering what color your puppies will be? Enter the sire's and dam's coat colors, or their DNA results, and the PetVision.ai dog color genetics calculator shows the likely coat colors and patterns for the litter, with a percentage for each. It's built for breeders planning a mating and for owners who are simply curious."
+          description="Wondering what color your puppies will be? Enter the sire's and dam's coat colors, or their DNA results, and the What Is My Pet Breed dog color genetics calculator shows the likely coat colors and patterns for the litter, with a percentage for each. It's built for breeders planning a mating and for owners who are simply curious."
         />
 
         {/* Dynamic Health Alerts */}

@@ -346,7 +346,7 @@ export default function DogSizeCalculatorPage() {
           title="Dog Size by Breed Calculator: How Big Will Your Puppy Get?"
           category="Breed Morphology & Growth"
           badge="Breed & Size Curve"
-          description="Want to know how big your puppy will be as an adult? Enter their breed, age and current weight, and the PetVision.ai dog size calculator estimates their full-grown weight range. It also shows which size group your dog belongs to and roughly when they'll stop growing."
+          description="Want to know how big your puppy will be as an adult? Enter their breed, age and current weight, and the What Is My Pet Breed dog size calculator estimates their full-grown weight range. It also shows which size group your dog belongs to and roughly when they'll stop growing."
         />
 
         {/* Workstation Grid */}
