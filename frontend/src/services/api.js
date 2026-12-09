@@ -1,8 +1,10 @@
 import axios from 'axios';
 
-// In production behind Nginx reverse proxy, relative '/api/v1' is used.
+// In production behind Nginx reverse proxy, relative '/api/v1' is used automatically.
 // In Vite development, defaults to backend at localhost:5000.
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? '/api/v1' : 'http://localhost:5000/api/v1');
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

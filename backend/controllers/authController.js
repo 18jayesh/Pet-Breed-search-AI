@@ -51,10 +51,11 @@ const updateAccountSchema = z.object({
 // Precomputed dummy hash to keep response timing uniform when email is unknown
 const DUMMY_HASH = '$2a$12$CwTycUXWue0Thq9StjUM0uJ8uW7R3L0hN5U2e1dK9lQ0M8H1c8f9a';
 
-function setAuthCookie(res, token) {
+function setAuthCookie(req, res, token) {
+  const isHttps = config.cookieSecure || (config.nodeEnv === 'production' && Boolean(req.secure));
   res.cookie(ADMIN_COOKIE_NAME, token, {
     httpOnly: true,
-    secure: config.cookieSecure,
+    secure: isHttps,
     sameSite: 'lax',
     path: '/',
     maxAge: 12 * 60 * 60 * 1000, // 12 hours
@@ -168,7 +169,7 @@ export async function loginAdmin(req, res, next) {
       { expiresIn: config.jwtExpiresIn }
     );
 
-    setAuthCookie(res, token);
+    setAuthCookie(req, res, token);
 
     return res.status(200).json({
       success: true,
@@ -185,9 +186,10 @@ export async function loginAdmin(req, res, next) {
 }
 
 export function logoutAdmin(req, res) {
+  const isHttps = config.cookieSecure || (config.nodeEnv === 'production' && Boolean(req.secure));
   res.clearCookie(ADMIN_COOKIE_NAME, {
     httpOnly: true,
-    secure: config.cookieSecure,
+    secure: isHttps,
     sameSite: 'lax',
     path: '/',
   });
@@ -373,7 +375,7 @@ export async function updateAdminAccount(req, res, next) {
       config.jwtSecret,
       { expiresIn: config.jwtExpiresIn }
     );
-    setAuthCookie(res, token);
+    setAuthCookie(req, res, token);
 
     return res.status(200).json({
       success: true,

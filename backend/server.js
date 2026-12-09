@@ -31,8 +31,15 @@ app.use(
 app.use(compression());
 
 // Controlled CORS
+const configuredOrigins = (config.frontendUrl || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 const allowedOrigins = [
-  config.frontendUrl,
+  ...configuredOrigins,
+  'https://whatismypetbreed.com',
+  'https://www.whatismypetbreed.com',
   'http://localhost:5173',
   'http://localhost:3000',
   'http://127.0.0.1:5173',
