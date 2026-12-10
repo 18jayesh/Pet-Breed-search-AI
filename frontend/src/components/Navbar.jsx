@@ -218,9 +218,9 @@ export default function Navbar() {
           {/* Right Action CTAs (Desktop & Tablet) + Mobile Toggle */}
           <div className="flex items-center gap-2 shrink-0">
             <Link
-              to="/cat-scanner"
+              to="/ai-cat-breed-identifier"
               className={`hidden sm:flex px-3.5 md:px-4 py-2 rounded-full text-xs font-bold transition shadow-sm items-center gap-1.5 ${
-                isActive('/cat-scanner')
+                isActive('/ai-cat-breed-identifier')
                   ? 'bg-brand-700 text-white ring-2 ring-brand-300'
                   : 'bg-brand-600 hover:bg-brand-700 text-white'
               }`}
@@ -230,9 +230,9 @@ export default function Navbar() {
             </Link>
 
             <Link
-              to="/dog-scanner"
+              to="/ai-dog-breed-identifier"
               className={`hidden sm:flex px-3.5 md:px-4 py-2 rounded-full text-xs font-bold border transition items-center gap-1.5 ${
-                isActive('/dog-scanner')
+                isActive('/ai-dog-breed-identifier')
                   ? 'bg-slate-900 text-white border-slate-900'
                   : 'text-slate-700 hover:text-brand-600 border-slate-200 hover:border-brand-300 bg-white'
               }`}
@@ -343,7 +343,7 @@ export default function Navbar() {
 
             <div className="pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <Link
-                to="/cat-scanner"
+                to="/ai-cat-breed-identifier"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition"
               >
@@ -351,7 +351,7 @@ export default function Navbar() {
                 <span>Scan Cat Breed</span>
               </Link>
               <Link
-                to="/dog-scanner"
+                to="/ai-dog-breed-identifier"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 transition"
               >

@@ -69,14 +69,14 @@ export default function AboutPage() {
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
-                  to="/cat-scanner"
+                  to="/ai-cat-breed-identifier"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-bold shadow-lg transition"
                 >
                   <Cat className="w-4 h-4" />
                   <span>Try Cat Scanner</span>
                 </Link>
                 <Link
-                  to="/dog-scanner"
+                  to="/ai-dog-breed-identifier"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-bold transition"
                 >
                   <Dog className="w-4 h-4 text-amber-300" />

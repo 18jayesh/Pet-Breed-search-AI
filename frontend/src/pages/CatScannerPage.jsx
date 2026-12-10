@@ -293,7 +293,7 @@ export default function CatScannerPage() {
       </section>
 
       {/* 2. MAIN DEDICATED CAT SCANNER WORKSTATION (KEPT BELOW HERO) */}
-      <section id="cat-scanner-workstation" ref={scannerRef} className="py-12 sm:py-16 -mt-8 scroll-mt-20">
+      <section id="ai-cat-breed-identifier-workstation" ref={scannerRef} className="py-12 sm:py-16 -mt-8 scroll-mt-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <PetScanner
             petType="cat"
@@ -595,7 +595,7 @@ export default function CatScannerPage() {
               length and coat texture.
             </p>
             <Link
-              to="/dog-scanner"
+              to="/ai-dog-breed-identifier"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 shadow-lg shadow-amber-500/20 transition"
             >
               <span>Identify My Dog&apos;s Breed</span>

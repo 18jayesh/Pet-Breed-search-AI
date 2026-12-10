@@ -899,7 +899,7 @@ export default function CatAgeCalculatorPage() {
               Calculate Cat&apos;s Age ↑
             </button>
             <Link
-              to="/cat-scanner"
+              to="/ai-cat-breed-identifier"
               className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-purple-900/40 text-purple-100 hover:text-white border border-purple-700/50 transition"
             >
               <Cat className="w-4 h-4 text-brand-300" />

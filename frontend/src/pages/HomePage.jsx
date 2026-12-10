@@ -55,7 +55,7 @@ export default function HomePage() {
               {/* Action Buttons matching screenshot style */}
               <div className="flex flex-wrap items-center gap-4 pt-3">
                 <button
-                  onClick={() => navigate('/cat-scanner')}
+                  onClick={() => navigate('/ai-cat-breed-identifier')}
                   className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-extrabold text-white bg-brand-600 hover:bg-brand-700 shadow-xl shadow-purple-600/40 hover:shadow-purple-600/60 transform hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <Cat className="w-5 h-5" />
@@ -64,7 +64,7 @@ export default function HomePage() {
                 </button>
 
                 <button
-                  onClick={() => navigate('/dog-scanner')}
+                  onClick={() => navigate('/ai-dog-breed-identifier')}
                   className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-base font-extrabold text-white bg-themeDark-800 hover:bg-themeDark-750 border border-purple-700/50 hover:border-brand-500/70 transition-all duration-200"
                 >
                   <Dog className="w-5 h-5 text-amber-400" />
@@ -190,7 +190,7 @@ export default function HomePage() {
               </div>
 
               <Link
-                to="/cat-scanner"
+                to="/ai-cat-breed-identifier"
                 className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-full text-sm font-extrabold text-white bg-brand-600 hover:bg-brand-700 shadow-lg shadow-purple-600/25 transition"
               >
                 <span>Go to Cat Breed Scanner</span>
@@ -229,7 +229,7 @@ export default function HomePage() {
               </div>
 
               <Link
-                to="/dog-scanner"
+                to="/ai-dog-breed-identifier"
                 className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-full text-sm font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 shadow-lg shadow-amber-500/25 transition"
               >
                 <span>Go to Dog Breed Scanner</span>
