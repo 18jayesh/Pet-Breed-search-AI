@@ -14,6 +14,7 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import BlogsPage from './pages/BlogsPage';
 import BlogDetailPage from './pages/BlogDetailPage';
+import SitemapPage from './pages/SitemapPage';
 import AdminLoginPage from './pages/AdminLoginPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import CatAgeCalculatorPage from './pages/tools/CatAgeCalculatorPage';
@@ -35,12 +36,13 @@ import { checkServerStatus } from './services/api';
 
 const PAGE_COMPONENT_MAP = {
   home: HomePage,
-  'dog-scanner': DogScannerPage,
-  'cat-scanner': CatScannerPage,
+  'ai-dog-breed-identifier': DogScannerPage,
+  'ai-cat-breed-identifier': CatScannerPage,
   'tools-hub': ToolsHubPage,
   about: AboutPage,
   contact: ContactPage,
   blogs: BlogsPage,
+  sitemap: SitemapPage,
   'cat-age-calculator': CatAgeCalculatorPage,
   'cat-calorie-calculator': CatCalorieCalculatorPage,
   'cat-coat-color-calculator': CatCoatColorCalculatorPage,
@@ -123,8 +125,8 @@ function AppLayout() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/dog-scanner" element={<DogScannerPage />} />
-          <Route path="/cat-scanner" element={<CatScannerPage />} />
+          <Route path="/ai-dog-breed-identifier" element={<DogScannerPage />} />
+          <Route path="/ai-cat-breed-identifier" element={<CatScannerPage />} />
           <Route path="/tools" element={<ToolsHubPage />} />
 
           {/* Resources */}
@@ -132,6 +134,7 @@ function AppLayout() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/blogs/:slug" element={<BlogDetailPage />} />
+          <Route path="/sitemap" element={<SitemapPage />} />
 
           {/* Single-Role Admin CMS */}
           <Route path="/admin/login" element={<AdminLoginPage />} />

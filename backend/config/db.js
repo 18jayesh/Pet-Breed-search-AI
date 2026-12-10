@@ -5,6 +5,7 @@ import {
   DEFAULT_BLOGS,
   DEFAULT_GLOBAL_SCHEMA,
   DEFAULT_PAGE_CONFIGS,
+  DEFAULT_ROBOTS_TXT,
 } from '../data/defaultCmsSeed.js';
 
 const { Pool } = pg;
@@ -135,8 +136,13 @@ export async function initDatabase() {
         global_body_code TEXT NOT NULL DEFAULT '',
         default_cta_banner JSONB NOT NULL DEFAULT '{}'::jsonb,
         buy_me_coffee_url TEXT NOT NULL DEFAULT 'https://buymeacoffee.com/whatismypetbreed',
+        sitemap_entries JSONB NOT NULL DEFAULT '[]'::jsonb,
+        robots_txt TEXT NOT NULL DEFAULT '',
         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
+
+      ALTER TABLE global_settings ADD COLUMN IF NOT EXISTS sitemap_entries JSONB NOT NULL DEFAULT '[]'::jsonb;
+      ALTER TABLE global_settings ADD COLUMN IF NOT EXISTS robots_txt TEXT NOT NULL DEFAULT '';
 
       CREATE TABLE IF NOT EXISTS contact_messages (
         id SERIAL PRIMARY KEY,
@@ -164,10 +170,21 @@ export async function initDatabase() {
 
     // Seed global_settings singleton
     await pool.query(
-      `INSERT INTO global_settings (id, site_name, global_schema_json, buy_me_coffee_url)
-       VALUES (1, $1, $2, $3)
+      `INSERT INTO global_settings (id, site_name, global_schema_json, buy_me_coffee_url, robots_txt)
+       VALUES (1, $1, $2, $3, $4)
        ON CONFLICT (id) DO NOTHING`,
-      ['What Is My Pet Breed', DEFAULT_GLOBAL_SCHEMA, 'https://buymeacoffee.com/whatismypetbreed']
+      [
+        'What Is My Pet Breed',
+        DEFAULT_GLOBAL_SCHEMA,
+        'https://buymeacoffee.com/whatismypetbreed',
+        DEFAULT_ROBOTS_TXT,
+      ]
+    );
+    await pool.query(
+      `UPDATE global_settings
+       SET robots_txt = $1
+       WHERE id = 1 AND (robots_txt IS NULL OR BTRIM(robots_txt) = '')`,
+      [DEFAULT_ROBOTS_TXT]
     );
 
     // Seed default page_configs idempotently

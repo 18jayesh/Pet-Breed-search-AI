@@ -1,3 +1,12 @@
+export const DEFAULT_ROBOTS_TXT = `User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://whatismypetbreed.com/sitemap.xml`;
+
 export const DEFAULT_GLOBAL_SCHEMA = JSON.stringify(
   {
     '@context': 'https://schema.org',
@@ -22,19 +31,19 @@ export const DEFAULT_PAGE_CONFIGS = [
       'Identify your dog or cat breed instantly from a photo with AI, and explore 15 free pet care calculators for age, calories, growth, coat genetics, and vet costs.',
   },
   {
-    page_key: 'dog-scanner',
+    page_key: 'ai-dog-breed-identifier',
     page_name: 'Dog Scanner & Dog Calculators Hub',
-    route_path: '/dog-scanner',
-    slug: 'dog-scanner',
+    route_path: '/ai-dog-breed-identifier',
+    slug: 'ai-dog-breed-identifier',
     seo_title: 'Free Dog Calculators & AI Dog Breed Scanner: Age, Weight, Food & Puppy Tools',
     meta_description:
       "Free AI dog breed scanner and online dog calculators for pet owners. Work out your dog's age, puppy growth, daily food, healthy weight and vet costs in seconds.",
   },
   {
-    page_key: 'cat-scanner',
+    page_key: 'ai-cat-breed-identifier',
     page_name: 'Cat Breed Identifier',
-    route_path: '/cat-scanner',
-    slug: 'cat-scanner',
+    route_path: '/ai-cat-breed-identifier',
+    slug: 'ai-cat-breed-identifier',
     seo_title: 'Cat Breed Identifier by Picture | AI Cat Identifier — What Is My Pet Breed',
     meta_description:
       'What breed is my cat? Upload a photo to our AI cat breed identifier to compare 70+ breeds and get a confidence score, breed profile and care tips. No sign-up.',
@@ -200,6 +209,24 @@ export const DEFAULT_PAGE_CONFIGS = [
     seo_title: 'Dog Surgery Cost Calculator: Estimate Vet Bills & Operations',
     meta_description:
       'Estimate veterinary surgery costs for your dog including ACL/TPLO repair, spay/neuter, mass removal, dental extraction, and emergency care.',
+  },
+  {
+    page_key: 'dog-cost-calculator',
+    page_name: 'Dog Ownership Cost Calculator',
+    route_path: '/tools/dog-cost-calculator',
+    slug: 'dog-cost-calculator',
+    seo_title: 'Dog Ownership Cost Calculator: Monthly & Yearly Dog Budget',
+    meta_description:
+      'Estimate annual and monthly dog ownership expenses including food, routine vet care, grooming, insurance, and supplies.',
+  },
+  {
+    page_key: 'sitemap',
+    page_name: 'HTML Sitemap',
+    route_path: '/sitemap',
+    slug: 'sitemap',
+    seo_title: 'Sitemap | What Is My Pet Breed',
+    meta_description:
+      'Browse every page, AI pet breed scanner, dog and cat care calculator, and pet care blog article on What Is My Pet Breed.',
   },
 ];
 

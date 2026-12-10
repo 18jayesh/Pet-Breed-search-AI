@@ -5,6 +5,7 @@ import {
   Code2,
   ExternalLink,
   FileText,
+  FolderTree,
   Globe,
   KeyRound,
   LogOut,
@@ -19,6 +20,7 @@ import {
 import toast from 'react-hot-toast';
 import { useCms } from '../context/cmsStore';
 import RichBlogEditor from '../components/admin/RichBlogEditor';
+import SeoFilesManager from '../components/admin/SeoFilesManager';
 import {
   adminCreateBlog,
   adminDeleteBlog,
@@ -27,6 +29,7 @@ import {
   adminFetchGlobal,
   adminFetchMessages,
   adminFetchPages,
+  adminFetchSeoFiles,
   adminLogout,
   adminUpdateBlog,
   adminUpdateGlobal,
@@ -187,7 +190,7 @@ function CtaBannerEditor({ value = EMPTY_CTA, onChange, title = 'CTA Banner' }) 
           type="text"
           value={cta.buttonUrl}
           onChange={(e) => setField('buttonUrl', e.target.value)}
-          placeholder="Button URL (e.g. /dog-scanner)"
+          placeholder="Button URL (e.g. /ai-dog-breed-identifier)"
           className="px-3 py-2 rounded-lg bg-themeDark-900 border border-purple-800/50 text-xs text-white focus:border-brand-500 focus:outline-none"
         />
       </div>
@@ -237,6 +240,13 @@ export default function AdminDashboardPage() {
   // Contact messages state
   const [messages, setMessages] = useState([]);
 
+  // Sitemap & Robots.txt state
+  const [seoFiles, setSeoFiles] = useState({
+    sitemapEntries: [],
+    robotsTxt: '',
+    liveItems: [],
+  });
+
   // Admin account (email & password) state
   const [accountForm, setAccountForm] = useState({
     email: '',
@@ -248,12 +258,19 @@ export default function AdminDashboardPage() {
   const [savingAccount, setSavingAccount] = useState(false);
 
   const loadAllData = useCallback(async () => {
-    const [pagesRes, globalRes, blogsRes, msgRes] = await Promise.all([
+    const [pagesRes, globalRes, blogsRes, msgRes, seoRes] = await Promise.all([
       adminFetchPages(),
       adminFetchGlobal(),
       adminFetchBlogs(),
       adminFetchMessages(),
+      adminFetchSeoFiles(),
     ]);
+
+    setSeoFiles({
+      sitemapEntries: seoRes.sitemapEntries || [],
+      robotsTxt: seoRes.robotsTxt || '',
+      liveItems: seoRes.liveItems || [],
+    });
 
     const fetchedPages = pagesRes.pages || [];
     setPages(fetchedPages);
@@ -514,6 +531,7 @@ export default function AdminDashboardPage() {
     { id: 'pages', label: 'Pages SEO, FAQs, CTA & Schema', icon: FileText },
     { id: 'global', label: 'Global Code & Schema', icon: Code2 },
     { id: 'blogs', label: `Blogs (${blogs.length})`, icon: BookOpen },
+    { id: 'seo-files', label: 'Sitemap & Robots.txt', icon: FolderTree },
     { id: 'messages', label: `Messages${unreadCount ? ` (${unreadCount})` : ''}`, icon: Mail },
     { id: 'security', label: 'Account & Security', icon: KeyRound },
   ];
@@ -1119,6 +1137,22 @@ export default function AdminDashboardPage() {
               </div>
             </form>
           </div>
+        )}
+
+        {/* TAB: SITEMAP & ROBOTS.TXT */}
+        {activeTab === 'seo-files' && (
+          <SeoFilesManager
+            initialEntries={seoFiles.sitemapEntries}
+            initialRobotsTxt={seoFiles.robotsTxt}
+            initialLiveItems={seoFiles.liveItems}
+            onSynced={(res) =>
+              setSeoFiles({
+                sitemapEntries: res.sitemapEntries || [],
+                robotsTxt: res.robotsTxt || '',
+                liveItems: res.liveItems || [],
+              })
+            }
+          />
         )}
 
         {/* TAB 4: CONTACT MESSAGES */}

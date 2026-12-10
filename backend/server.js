@@ -11,6 +11,7 @@ import petRoutes from './routes/petRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import { publicCmsRouter, adminCmsRouter } from './routes/cmsRoutes.js';
+import { getDynamicRobotsTxt, getDynamicSitemap } from './controllers/seoController.js';
 
 const app = express();
 
@@ -80,6 +81,12 @@ app.use('/api/v1/pet', petRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/cms', publicCmsRouter);
 app.use('/api/v1/admin', adminCmsRouter);
+
+// Dynamic SEO Sitemap & Robots.txt
+app.get('/sitemap.xml', getDynamicSitemap);
+app.get('/api/v1/sitemap.xml', getDynamicSitemap);
+app.get('/robots.txt', getDynamicRobotsTxt);
+app.get('/api/v1/robots.txt', getDynamicRobotsTxt);
 
 // 404 Catch-all handler
 app.use((req, res) => {

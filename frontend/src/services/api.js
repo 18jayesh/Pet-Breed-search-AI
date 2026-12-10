@@ -83,6 +83,15 @@ export async function fetchCmsBootstrap() {
   return res.data;
 }
 
+export async function fetchPublicSitemap() {
+  try {
+    const res = await apiClient.get('/cms/sitemap-data');
+    return res.data;
+  } catch (err) {
+    throw new Error(extractApiError(err, 'Failed to load sitemap data.'));
+  }
+}
+
 export async function fetchPublicBlogs({ category = '', q = '' } = {}) {
   try {
     const res = await apiClient.get('/cms/blogs', { params: { category, q } });
@@ -268,5 +277,23 @@ export async function adminDeleteMessage(id) {
     return res.data;
   } catch (err) {
     throw new Error(extractApiError(err, 'Failed to delete message.'));
+  }
+}
+
+export async function adminFetchSeoFiles() {
+  try {
+    const res = await apiClient.get('/admin/seo-files');
+    return res.data;
+  } catch (err) {
+    throw new Error(extractApiError(err, 'Failed to load sitemap & robots.txt settings.'));
+  }
+}
+
+export async function adminUpdateSeoFiles(payload) {
+  try {
+    const res = await apiClient.put('/admin/seo-files', payload);
+    return res.data;
+  } catch (err) {
+    throw new Error(extractApiError(err, 'Failed to save sitemap & robots.txt settings.'));
   }
 }

@@ -5,8 +5,8 @@ import {
   Cat,
   Coffee,
   Dog,
+  FolderTree,
   Info,
-  Lock,
   Mail,
   ShieldCheck,
   Wrench,
@@ -58,12 +58,12 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/cat-scanner" className="flex items-center gap-1.5 hover:text-white transition">
+                <Link to="/ai-cat-breed-identifier" className="flex items-center gap-1.5 hover:text-white transition">
                   <Cat className="w-3.5 h-3.5 text-brand-400" /> Cat Breed Scanner
                 </Link>
               </li>
               <li>
-                <Link to="/dog-scanner" className="flex items-center gap-1.5 hover:text-white transition">
+                <Link to="/ai-dog-breed-identifier" className="flex items-center gap-1.5 hover:text-white transition">
                   <Dog className="w-3.5 h-3.5 text-brand-400" /> Dog Breed Scanner
                 </Link>
               </li>
@@ -112,6 +112,11 @@ export default function Footer() {
                   <Mail className="w-3.5 h-3.5 text-brand-400" /> Contact Us
                 </Link>
               </li>
+              <li>
+                <Link to="/sitemap" className="flex items-center gap-1.5 hover:text-white transition">
+                  <FolderTree className="w-3.5 h-3.5 text-brand-400" /> Sitemap
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -135,9 +140,17 @@ export default function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-purple-300/50">
           <p>© {CURRENT_YEAR} What Is My Pet Breed. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <span>Zero Registration Required</span>
+            <Link to="/sitemap" className="hover:text-white transition">
+              HTML Sitemap
+            </Link>
             <span>•</span>
-            <span>Free Dog &amp; Cat Tools</span>
+            <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+              XML Sitemap
+            </a>
+            <span>•</span>
+            <a href="/robots.txt" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+              robots.txt
+            </a>
           </div>
         </div>
       </div>
