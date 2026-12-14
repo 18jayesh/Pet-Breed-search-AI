@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, ChevronDown, HelpCircle, User } from 'lucide-react';
 import { fetchPublicBlogBySlug } from '../services/api';
 import { toEditableHtml } from '../utils/blogContent';
+import { parseSchemaForHead } from '../utils/jsonLd';
 
 function ArticleBody({ content }) {
   const safeHtml = toEditableHtml(content);
@@ -49,23 +50,24 @@ export default function BlogDetailPage() {
       metaDesc.setAttribute('content', blog.meta_description || blog.excerpt);
     }
 
-    const existing = document.getElementById('wimpb-blog-schema');
-    if (existing) existing.remove();
-    if (blog.schema_json?.trim()) {
-      try {
-        const parsed = JSON.parse(blog.schema_json);
+    const existing = document.querySelectorAll('[data-wimpb-blog-schema="true"], #wimpb-blog-schema');
+    existing.forEach((el) => el.remove());
+
+    const parsedSchema = parseSchemaForHead(blog.schema_json);
+    if (parsedSchema.kind === 'jsonld') {
+      parsedSchema.items.forEach((item, idx) => {
         const s = document.createElement('script');
-        s.id = 'wimpb-blog-schema';
+        s.id = idx === 0 ? 'wimpb-blog-schema' : `wimpb-blog-schema-${idx}`;
         s.type = 'application/ld+json';
-        s.textContent = JSON.stringify(parsed);
+        s.setAttribute('data-wimpb-blog-schema', 'true');
+        s.textContent = JSON.stringify(item);
         document.head.appendChild(s);
-      } catch {
-        // Ignore invalid schema
-      }
+      });
     }
     return () => {
-      const el = document.getElementById('wimpb-blog-schema');
-      if (el) el.remove();
+      document
+        .querySelectorAll('[data-wimpb-blog-schema="true"], #wimpb-blog-schema')
+        .forEach((el) => el.remove());
     };
   }, [blog]);
 

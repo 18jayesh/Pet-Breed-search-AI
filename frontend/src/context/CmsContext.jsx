@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronDown, HelpCircle, Sparkles } from 'lucide-react';
 import { fetchCmsBootstrap } from '../services/api';
 import { CmsContext, useCms } from './cmsStore';
+import { parseSchemaForHead } from '../utils/jsonLd';
 
 function upsertHeadMeta(selector, createAttr, content) {
   if (!content) return;
@@ -16,23 +17,36 @@ function upsertHeadMeta(selector, createAttr, content) {
 }
 
 function upsertJsonLdScript(id, jsonText) {
-  let script = document.getElementById(id);
-  const clean = (jsonText || '').trim();
-  if (!clean) {
-    if (script) script.remove();
-    return;
-  }
-  try {
-    const parsed = JSON.parse(clean);
-    if (!script) {
-      script = document.createElement('script');
+  const existingNodes = document.querySelectorAll(`[data-wimpb-schema="${id}"], #${id}`);
+  existingNodes.forEach((node) => node.remove());
+
+  const parsed = parseSchemaForHead(jsonText);
+  if (parsed.kind === 'empty') return;
+
+  if (parsed.kind === 'jsonld' && parsed.items.length > 0) {
+    // Preserve @graph array as single object if array came from multiple blocks, or inject each block
+    if (parsed.items.length === 1) {
+      const script = document.createElement('script');
       script.id = id;
       script.type = 'application/ld+json';
+      script.setAttribute('data-wimpb-schema', id);
+      script.textContent = JSON.stringify(parsed.items[0]);
       document.head.appendChild(script);
+    } else {
+      parsed.items.forEach((item, idx) => {
+        const script = document.createElement('script');
+        script.id = idx === 0 ? id : `${id}-${idx}`;
+        script.type = 'application/ld+json';
+        script.setAttribute('data-wimpb-schema', id);
+        script.textContent = JSON.stringify(item);
+        document.head.appendChild(script);
+      });
     }
-    script.textContent = JSON.stringify(parsed);
-  } catch {
-    // Ignore invalid JSON-LD gracefully
+    return;
+  }
+
+  if (parsed.kind === 'html') {
+    injectManagedSnippet(`schema-${id}`, parsed.formatted, document.head);
   }
 }
 

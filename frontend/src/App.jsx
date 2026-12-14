@@ -76,6 +76,8 @@ function DynamicSlugResolver() {
 
 function AppLayout() {
   const [serverHealth, setServerHealth] = useState(null);
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
 
   useEffect(() => {
     checkServerStatus().then(setServerHealth);
@@ -120,7 +122,7 @@ function AppLayout() {
         </div>
       )}
 
-      <Navbar />
+      {!isAdminRoute && <Navbar />}
 
       <main className="flex-1">
         <Routes>
@@ -165,7 +167,7 @@ function AppLayout() {
       </main>
 
       <CmsPageOverlay />
-      <Footer />
+      {!isAdminRoute && <Footer />}
     </div>
   );
 }

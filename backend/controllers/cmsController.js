@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { isDatabaseReady, query } from '../config/db.js';
 import { DEFAULT_GLOBAL_SCHEMA, DEFAULT_PAGE_CONFIGS } from '../data/defaultCmsSeed.js';
+import { normalizeSchemaInput } from '../utils/schemaHelper.js';
 
 const faqItemSchema = z.object({
   question: z.string().trim().min(1, 'FAQ question is required.').max(400),
@@ -20,16 +21,16 @@ const pageUpdateSchema = z.object({
   slug: z.string().trim().max(150).default(''),
   seo_title: z.string().trim().max(255).default(''),
   meta_description: z.string().trim().max(500).default(''),
-  schema_json: z.string().max(20000).default(''),
+  schema_json: z.string().max(100000).default(''),
   faqs: z.array(faqItemSchema).max(30).default([]),
   cta_banner: ctaBannerSchema.default({ enabled: false }),
 });
 
 const globalUpdateSchema = z.object({
   site_name: z.string().trim().min(1).max(150).default('What Is My Pet Breed'),
-  global_schema_json: z.string().max(30000).default(''),
-  global_head_code: z.string().max(30000).default(''),
-  global_body_code: z.string().max(30000).default(''),
+  global_schema_json: z.string().max(100000).default(''),
+  global_head_code: z.string().max(100000).default(''),
+  global_body_code: z.string().max(100000).default(''),
   default_cta_banner: ctaBannerSchema.default({ enabled: false }),
   buy_me_coffee_url: z.string().trim().url().max(300).default('https://buymeacoffee.com/whatismypetbreed'),
 });
@@ -49,7 +50,7 @@ const blogPayloadSchema = z.object({
   author_name: z.string().trim().max(120).default('What Is My Pet Breed Editorial'),
   seo_title: z.string().trim().max(255).default(''),
   meta_description: z.string().trim().max(500).default(''),
-  schema_json: z.string().max(20000).default(''),
+  schema_json: z.string().max(100000).default(''),
   faqs: z.array(faqItemSchema).max(20).default([]),
   cta_banner: ctaBannerSchema.default({ enabled: false }),
   published: z.boolean().default(true),
@@ -62,15 +63,8 @@ const contactSchema = z.object({
   message: z.string().trim().min(10, 'Message must be at least 10 characters.').max(5000),
 });
 
-function validateOptionalJson(jsonText, fieldLabel) {
-  const trimmed = (jsonText || '').trim();
-  if (!trimmed) return null;
-  try {
-    JSON.parse(trimmed);
-    return null;
-  } catch {
-    return `${fieldLabel} must be valid JSON (JSON-LD).`;
-  }
+function normalizeOptionalSchema(rawText) {
+  return normalizeSchemaInput(rawText).value;
 }
 
 function ensureDb(res) {
@@ -244,15 +238,8 @@ export async function adminUpdatePage(req, res, next) {
       });
     }
 
-    const jsonErr = validateOptionalJson(parsed.data.schema_json, 'Page Schema JSON-LD');
-    if (jsonErr) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'INVALID_JSON_LD', message: jsonErr },
-      });
-    }
-
-    const { slug, seo_title, meta_description, schema_json, faqs, cta_banner } = parsed.data;
+    const normalizedSchema = normalizeOptionalSchema(parsed.data.schema_json);
+    const { slug, seo_title, meta_description, faqs, cta_banner } = parsed.data;
 
     const result = await query(
       `UPDATE page_configs
@@ -269,7 +256,7 @@ export async function adminUpdatePage(req, res, next) {
         slug,
         seo_title,
         meta_description,
-        schema_json,
+        normalizedSchema,
         JSON.stringify(faqs),
         JSON.stringify(cta_banner),
         pageKey,
@@ -313,17 +300,10 @@ export async function adminUpdateGlobalSettings(req, res, next) {
       });
     }
 
-    const jsonErr = validateOptionalJson(parsed.data.global_schema_json, 'Global Schema JSON-LD');
-    if (jsonErr) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'INVALID_JSON_LD', message: jsonErr },
-      });
-    }
+    const normalizedGlobalSchema = normalizeOptionalSchema(parsed.data.global_schema_json);
 
     const {
       site_name,
-      global_schema_json,
       global_head_code,
       global_body_code,
       default_cta_banner,
@@ -343,7 +323,7 @@ export async function adminUpdateGlobalSettings(req, res, next) {
        RETURNING *`,
       [
         site_name,
-        global_schema_json,
+        normalizedGlobalSchema,
         global_head_code,
         global_body_code,
         JSON.stringify(default_cta_banner),
@@ -381,15 +361,8 @@ export async function adminCreateBlog(req, res, next) {
       });
     }
 
-    const jsonErr = validateOptionalJson(parsed.data.schema_json, 'Blog Schema JSON-LD');
-    if (jsonErr) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'INVALID_JSON_LD', message: jsonErr },
-      });
-    }
-
     const b = parsed.data;
+    const normalizedBlogSchema = normalizeOptionalSchema(b.schema_json);
     const result = await query(
       `INSERT INTO blogs (
          title, slug, category, excerpt, content, cover_image,
@@ -407,7 +380,7 @@ export async function adminCreateBlog(req, res, next) {
         b.author_name,
         b.seo_title || b.title,
         b.meta_description || b.excerpt,
-        b.schema_json,
+        normalizedBlogSchema,
         JSON.stringify(b.faqs),
         JSON.stringify(b.cta_banner),
         b.published,
@@ -448,15 +421,8 @@ export async function adminUpdateBlog(req, res, next) {
       });
     }
 
-    const jsonErr = validateOptionalJson(parsed.data.schema_json, 'Blog Schema JSON-LD');
-    if (jsonErr) {
-      return res.status(400).json({
-        success: false,
-        error: { code: 'INVALID_JSON_LD', message: jsonErr },
-      });
-    }
-
     const b = parsed.data;
+    const normalizedBlogSchema = normalizeOptionalSchema(b.schema_json);
     const result = await query(
       `UPDATE blogs
        SET title = $1,
@@ -485,7 +451,7 @@ export async function adminUpdateBlog(req, res, next) {
         b.author_name,
         b.seo_title || b.title,
         b.meta_description || b.excerpt,
-        b.schema_json,
+        normalizedBlogSchema,
         JSON.stringify(b.faqs),
         JSON.stringify(b.cta_banner),
         b.published,

@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  AlertCircle,
   BookOpen,
+  CheckCircle2,
   Code2,
   ExternalLink,
   FileText,
@@ -13,14 +15,17 @@ import {
   Megaphone,
   Plus,
   Save,
-  ShieldCheck,
+  Search,
   Sparkles,
   Trash2,
+  Wrench,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useCms } from '../context/cmsStore';
 import RichBlogEditor from '../components/admin/RichBlogEditor';
 import SeoFilesManager from '../components/admin/SeoFilesManager';
+import { getJsonLdStatusInfo, parseJsonLdInput } from '../utils/jsonLd';
+import './AdminDashboard.css';
 import {
   adminCreateBlog,
   adminDeleteBlog,
@@ -205,6 +210,23 @@ function CtaBannerEditor({ value = EMPTY_CTA, onChange, title = 'CTA Banner' }) 
   );
 }
 
+function JsonLdStatus({ value }) {
+  if (!value?.trim()) return null;
+  const info = getJsonLdStatusInfo(value);
+  if (info.status === 'empty') return null;
+  const isWarn = info.status === 'warn';
+  return (
+    <p className={`admin-json-status ${isWarn ? 'is-invalid' : 'is-valid'}`} role="status">
+      {isWarn ? (
+        <AlertCircle className="mr-1 inline h-3.5 w-3.5" />
+      ) : (
+        <CheckCircle2 className="mr-1 inline h-3.5 w-3.5" />
+      )}
+      {info.message}
+    </p>
+  );
+}
+
 export default function AdminDashboardPage() {
   const navigate = useNavigate();
   const { refreshCms } = useCms();
@@ -213,11 +235,13 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('pages');
 
-  // Pages CMS state
+  // Pages & Tools SEO state
   const [pages, setPages] = useState([]);
   const [selectedPageKey, setSelectedPageKey] = useState('');
   const [pageForm, setPageForm] = useState(null);
   const [savingPage, setSavingPage] = useState(false);
+  const [toolsCategoryFilter, setToolsCategoryFilter] = useState('all');
+  const [seoListSearch, setSeoListSearch] = useState('');
 
   // Global Code & Schema state
   const [globalForm, setGlobalForm] = useState({
@@ -343,9 +367,32 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const isToolEntry = (page) => (page?.route_path || '').startsWith('/tools/');
+  const corePages = pages.filter((p) => !isToolEntry(p));
+  const toolPages = pages.filter((p) => isToolEntry(p));
+
+  const handleTabChange = (tabId) => {
+    setActiveTab(tabId);
+    setSeoListSearch('');
+    if (tabId === 'pages' && corePages.length > 0) {
+      const stillInCore = corePages.some((p) => p.page_key === selectedPageKey);
+      if (!stillInCore) handleSelectPage(corePages[0].page_key);
+    } else if (tabId === 'tools-seo' && toolPages.length > 0) {
+      const stillInTools = toolPages.some((p) => p.page_key === selectedPageKey);
+      if (!stillInTools) handleSelectPage(toolPages[0].page_key);
+    }
+  };
+
   const handleSavePage = async (e) => {
     e.preventDefault();
     if (!pageForm || savingPage) return;
+    let schemaJson;
+    try {
+      schemaJson = parseJsonLdInput(pageForm.schema_json, 'Page Schema JSON-LD');
+    } catch (err) {
+      toast.error(err.message);
+      return;
+    }
     setSavingPage(true);
     try {
       const cleanFaqs = (pageForm.faqs || []).filter(
@@ -355,7 +402,7 @@ export default function AdminDashboardPage() {
         slug: pageForm.slug || '',
         seo_title: pageForm.seo_title || '',
         meta_description: pageForm.meta_description || '',
-        schema_json: pageForm.schema_json || '',
+        schema_json: schemaJson,
         faqs: cleanFaqs,
         cta_banner: pageForm.cta_banner || { ...EMPTY_CTA },
       });
@@ -379,9 +426,22 @@ export default function AdminDashboardPage() {
   const handleSaveGlobal = async (e) => {
     e.preventDefault();
     if (savingGlobal) return;
+    let globalSchemaJson;
+    try {
+      globalSchemaJson = parseJsonLdInput(
+        globalForm.global_schema_json,
+        'Global Schema JSON-LD'
+      );
+    } catch (err) {
+      toast.error(err.message);
+      return;
+    }
     setSavingGlobal(true);
     try {
-      const res = await adminUpdateGlobal(globalForm);
+      const res = await adminUpdateGlobal({
+        ...globalForm,
+        global_schema_json: globalSchemaJson,
+      });
       if (res.settings) {
         setGlobalForm({
           ...res.settings,
@@ -400,6 +460,13 @@ export default function AdminDashboardPage() {
   const handleSaveBlog = async (e) => {
     e.preventDefault();
     if (savingBlog) return;
+    let schemaJson;
+    try {
+      schemaJson = parseJsonLdInput(blogForm.schema_json, 'Blog Schema JSON-LD');
+    } catch (err) {
+      toast.error(err.message);
+      return;
+    }
     setSavingBlog(true);
     try {
       const cleanFaqs = (blogForm.faqs || []).filter(
@@ -408,6 +475,7 @@ export default function AdminDashboardPage() {
       const payload = {
         ...blogForm,
         slug: blogForm.slug || slugify(blogForm.title),
+        schema_json: schemaJson,
         faqs: cleanFaqs,
       };
       if (blogForm.id) {
@@ -528,84 +596,143 @@ export default function AdminDashboardPage() {
   const unreadCount = messages.filter((m) => m.status === 'unread').length;
 
   const tabs = [
-    { id: 'pages', label: 'Pages SEO, FAQs, CTA & Schema', icon: FileText },
-    { id: 'global', label: 'Global Code & Schema', icon: Code2 },
-    { id: 'blogs', label: `Blogs (${blogs.length})`, icon: BookOpen },
-    { id: 'seo-files', label: 'Sitemap & Robots.txt', icon: FolderTree },
-    { id: 'messages', label: `Messages${unreadCount ? ` (${unreadCount})` : ''}`, icon: Mail },
-    { id: 'security', label: 'Account & Security', icon: KeyRound },
+    { id: 'pages', label: 'Pages SEO, FAQs, CTA & Schema', navLabel: 'Pages & SEO', icon: FileText },
+    { id: 'tools-seo', label: 'Tools SEO, FAQs, CTA & Schema', navLabel: 'Tools SEO', icon: Wrench },
+    { id: 'global', label: 'Global Code & Schema', navLabel: 'Global settings', icon: Code2 },
+    { id: 'blogs', label: `Blogs (${blogs.length})`, navLabel: 'Blog posts', icon: BookOpen },
+    { id: 'seo-files', label: 'Sitemap & Robots.txt', navLabel: 'Sitemap & robots', icon: FolderTree },
+    { id: 'messages', label: `Messages${unreadCount ? ` (${unreadCount})` : ''}`, navLabel: 'Messages', icon: Mail },
+    { id: 'security', label: 'Account & Security', navLabel: 'Account & security', icon: KeyRound },
   ];
 
+  const isToolsTab = activeTab === 'tools-seo';
+  const baseSeoPages = isToolsTab ? toolPages : corePages;
+  const filteredSeoPages = baseSeoPages.filter((p) => {
+    if (isToolsTab && toolsCategoryFilter !== 'all') {
+      const key = (p.page_key || '').toLowerCase();
+      const isCat = key.includes('cat') || key.includes('kitten');
+      if (toolsCategoryFilter === 'cat' && !isCat) return false;
+      if (toolsCategoryFilter === 'dog' && isCat) return false;
+    }
+    const q = seoListSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (p.page_name || '').toLowerCase().includes(q) ||
+      (p.route_path || '').toLowerCase().includes(q) ||
+      (p.slug || '').toLowerCase().includes(q)
+    );
+  });
+
   return (
-    <div className="min-h-screen bg-themeDark-950 text-white py-8 sm:py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Top Admin Header */}
-        <div className="rounded-3xl bg-themeDark-900/90 border border-purple-800/40 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Role: {admin?.role || 'admin'} • {admin?.email}</span>
+    <div className="admin-dashboard">
+      <div className="admin-shell">
+        <aside className="admin-sidebar">
+          <Link to="/" className="admin-brand">
+            <img
+              src="/logo.png"
+              alt="What Is My Pet Breed"
+              className="admin-brand-logo"
+            />
+            <span className="admin-brand-caption">Admin workspace</span>
+          </Link>
+
+          <div className="admin-nav-caption">Workspace</div>
+          <nav className="admin-nav" aria-label="Admin sections">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleTabChange(tab.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`admin-nav-link ${active ? 'is-active' : ''}`}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{tab.navLabel}</span>
+                  {tab.id === 'pages' && <span className="admin-nav-count">{corePages.length}</span>}
+                  {tab.id === 'tools-seo' && <span className="admin-nav-count">{toolPages.length}</span>}
+                  {tab.id === 'messages' && unreadCount > 0 && (
+                    <span className="admin-nav-count">{unreadCount}</span>
+                  )}
+                  {tab.id === 'blogs' && <span className="admin-nav-count">{blogs.length}</span>}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="admin-sidebar-footer">
+            <span className="admin-user-avatar">
+              {(admin?.name || admin?.email || 'A').slice(0, 1).toUpperCase()}
+            </span>
+            <span className="admin-user-details">
+              <strong>{admin?.name || 'Administrator'}</strong>
+              <span>{admin?.email}</span>
+            </span>
+          </div>
+        </aside>
+
+        <div className="admin-main">
+          <header className="admin-header">
+            <div>
+              <div className="admin-header-eyebrow">What Is My Pet Breed · Admin</div>
+              <h1>{tabs.find((tab) => tab.id === activeTab)?.label}</h1>
+              <p>Manage your site content, search appearance, and account settings.</p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-              What Is My Pet Breed — Admin CMS
-            </h1>
-            <p className="text-xs text-purple-200/70">
-              Manage per-page SEO, Slugs, FAQs, CTA Banners, JSON-LD Schemas, Global Head/Body Code &amp; Blogs (PostgreSQL).
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Link
-              to="/"
-              target="_blank"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold transition"
-            >
-              <ExternalLink className="w-3.5 h-3.5" /> View Live Site
-            </Link>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/30 text-red-200 text-xs font-bold transition"
-            >
-              <LogOut className="w-3.5 h-3.5" /> Logout
-            </button>
-          </div>
-        </div>
-
-        {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-2">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
-                  active
-                    ? 'bg-brand-600 text-white shadow-lg'
-                    : 'bg-themeDark-900/80 text-purple-200/80 hover:text-white border border-purple-900/50'
-                }`}
+            <div className="admin-header-actions">
+              <Link
+                to="/"
+                target="_blank"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 transition"
               >
-                <Icon className="w-4 h-4" />
-                <span>{tab.label}</span>
+                <ExternalLink className="w-3.5 h-3.5" /> View live site
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold transition"
+              >
+                <LogOut className="w-3.5 h-3.5" /> Logout
               </button>
-            );
-          })}
-        </div>
+            </div>
+          </header>
 
-        {/* TAB 1: PAGES CMS */}
-        {activeTab === 'pages' && (
+          <main className="admin-content">
+
+        {/* TAB 1 & TAB 2: PAGES & SEO / TOOLS SEO */}
+        {(activeTab === 'pages' || activeTab === 'tools-seo') && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Mobile Page Selector */}
-            <div className="lg:hidden">
+            {/* Mobile Page/Tool Selector */}
+            <div className="lg:hidden space-y-2">
+              {isToolsTab && (
+                <div className="flex gap-1.5">
+                  {[
+                    { id: 'all', label: `All (${toolPages.length})` },
+                    { id: 'cat', label: 'Cat Tools' },
+                    { id: 'dog', label: 'Dog Tools' },
+                  ].map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setToolsCategoryFilter(f.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                        toolsCategoryFilter === f.id
+                          ? 'bg-brand-600 text-white'
+                          : 'bg-themeDark-900 text-purple-200 border border-purple-900/50'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              )}
               <select
                 value={selectedPageKey}
                 onChange={(e) => handleSelectPage(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-themeDark-900 border border-purple-800/60 text-sm text-white"
               >
-                {pages.map((p) => (
+                {filteredSeoPages.map((p) => (
                   <option key={p.page_key} value={p.page_key}>
                     {p.page_name} ({p.route_path})
                   </option>
@@ -613,23 +740,75 @@ export default function AdminDashboardPage() {
               </select>
             </div>
 
-            {/* Desktop Page Sidebar */}
-            <aside className="hidden lg:block lg:col-span-4 rounded-3xl bg-themeDark-900/85 border border-purple-900/50 p-3 max-h-[78vh] overflow-y-auto space-y-1">
-              {pages.map((p) => (
-                <button
-                  key={p.page_key}
-                  type="button"
-                  onClick={() => handleSelectPage(p.page_key)}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-xl transition ${
-                    selectedPageKey === p.page_key
-                      ? 'bg-brand-600 text-white shadow'
-                      : 'hover:bg-white/5 text-purple-100/80'
-                  }`}
-                >
-                  <div className="text-xs font-bold truncate">{p.page_name}</div>
-                  <div className="text-[11px] opacity-70 truncate">{p.route_path}</div>
-                </button>
-              ))}
+            {/* Desktop Page/Tool Sidebar */}
+            <aside className="hidden lg:block lg:col-span-4 rounded-3xl bg-themeDark-900/85 border border-purple-900/50 p-3.5 max-h-[78vh] overflow-y-auto space-y-2.5">
+              <div className="px-1 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-purple-300/80">
+                    {isToolsTab ? 'Calculator Tools' : 'Core Website Pages'}
+                  </span>
+                  <span className="text-[11px] font-bold text-brand-400">
+                    {filteredSeoPages.length}
+                  </span>
+                </div>
+
+                {isToolsTab && (
+                  <div className="grid grid-cols-3 gap-1">
+                    {[
+                      { id: 'all', label: 'All' },
+                      { id: 'cat', label: 'Cat' },
+                      { id: 'dog', label: 'Dog' },
+                    ].map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setToolsCategoryFilter(f.id)}
+                        className={`py-1.5 rounded-lg text-[11px] font-bold transition ${
+                          toolsCategoryFilter === f.id
+                            ? 'bg-brand-600 text-white shadow'
+                            : 'bg-themeDark-950/70 text-purple-200/80 hover:text-white border border-purple-900/40'
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-purple-300/50 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={seoListSearch}
+                    onChange={(e) => setSeoListSearch(e.target.value)}
+                    placeholder={isToolsTab ? 'Search tools...' : 'Search pages...'}
+                    className="w-full pl-8 pr-3 py-2 rounded-xl bg-themeDark-950/80 border border-purple-900/50 text-xs text-white placeholder-purple-300/40 focus:border-brand-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                {filteredSeoPages.map((p) => (
+                  <button
+                    key={p.page_key}
+                    type="button"
+                    onClick={() => handleSelectPage(p.page_key)}
+                    className={`w-full text-left px-3.5 py-2.5 rounded-xl transition ${
+                      selectedPageKey === p.page_key
+                        ? 'bg-brand-600 text-white shadow'
+                        : 'hover:bg-white/5 text-purple-100/80'
+                    }`}
+                  >
+                    <div className="text-xs font-bold truncate">{p.page_name}</div>
+                    <div className="text-[11px] opacity-70 truncate">{p.route_path}</div>
+                  </button>
+                ))}
+                {filteredSeoPages.length === 0 && (
+                  <p className="text-xs text-purple-300/60 px-2 py-4 text-center">
+                    No matching {isToolsTab ? 'tools' : 'pages'} found.
+                  </p>
+                )}
+              </div>
             </aside>
 
             {/* Page Editor */}
@@ -725,6 +904,7 @@ export default function AdminDashboardPage() {
                     placeholder='{\n  "@context": "https://schema.org",\n  "@type": "WebPage"\n}'
                     className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-xs font-mono text-emerald-300 focus:border-brand-500 focus:outline-none"
                   />
+                  <JsonLdStatus value={pageForm.schema_json} label="Page Schema JSON-LD" />
                 </div>
 
                 <FaqListEditor
@@ -808,6 +988,7 @@ export default function AdminDashboardPage() {
                 placeholder='{"@context":"https://schema.org","@type":"Organization","name":"What Is My Pet Breed"}'
                 className="w-full px-4 py-3 rounded-xl bg-themeDark-950 border border-purple-800/60 text-xs font-mono text-emerald-300 focus:border-brand-500 focus:outline-none"
               />
+              <JsonLdStatus value={globalForm.global_schema_json} label="Global Schema JSON-LD" />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -1122,6 +1303,7 @@ export default function AdminDashboardPage() {
                     onChange={(e) => setBlogForm((p) => ({ ...p, schema_json: e.target.value }))}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-themeDark-950 border border-purple-800/60 text-xs font-mono text-emerald-300"
                   />
+                  <JsonLdStatus value={blogForm.schema_json} label="Blog Schema JSON-LD" />
                 </div>
 
                 <FaqListEditor
@@ -1322,6 +1504,8 @@ export default function AdminDashboardPage() {
             </button>
           </form>
         )}
+          </main>
+        </div>
       </div>
     </div>
   );
